@@ -1,0 +1,16 @@
+{
+  "title": "orders: pick up new rows by load time, not order time",
+  "description": "The loader now stamps each row with loaded_at when it lands in the raw table. orders now picks up rows loaded since the last run, so late orders are no longer missed.",
+  "files": [
+    {
+      "path": "transform/models/L1_inlets/inlet_orders.sql",
+      "new_file": false,
+      "stem": "transform__models__L1_inlets__inlet_orders.sql"
+    },
+    {
+      "path": "transform/models/L2_bays/orders.sql",
+      "new_file": false,
+      "stem": "transform__models__L2_bays__orders.sql"
+    }
+  ]
+}

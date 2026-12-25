@@ -1,0 +1,104 @@
+name: Research 8b Claude reviews
+
+# Research only (Phase 8b, Experiment 09). Claude reviews five test pull requests,
+# with and without the Lean proofs' results, and recommends data quality checks.
+# Started by hand only: it needs a CLAUDE_CODE_OAUTH_TOKEN secret and uses Claude credits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-8b-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      model: ${{ steps.m.outputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('research/experiments/09_claude_reviews/run.json'))
+          jobs = [{'variant': v, 'setup': s, 'run': r}
+                  for v in c['variants'] for s in c['setups'] for r in range(1, c['runs_per_setup'] + 1)]
+          print('matrix=' + json.dumps({'include': jobs}))
+          print('model=' + c['model'])
+          PY
+
+  review:
+    needs: plan
+    name: ${{ matrix.variant }} / ${{ matrix.setup }} / run ${{ matrix.run }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the review (applies the test PR, removes research/)
+        id: prep
+        run: |
+          cp research/experiments/09_claude_reviews/review/schema.json /tmp/schema.json
+          python3 research/experiments/09_claude_reviews/prepare.py \
+            "${{ matrix.variant }}" "${{ matrix.setup }}" review
+          echo "schema=$(tr -d '\n' < /tmp/schema.json)" >> "$GITHUB_OUTPUT"
+          find review -type f | sort
+      - name: Claude reviews
+        id: claude
+        uses: anthropics/claude-code-action@e64b670fe3349ddab6c8e02eb5d8fa3abfa981ae # v1.0.298
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Read review/TASK.md and follow it."
+          claude_args: >-
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 40
+            --permission-mode default
+            --allowedTools Read,Glob,Grep
+            --json-schema '${{ steps.prep.outputs.schema }}'
+      - name: Save the review
+        if: always()
+        env:
+          OUT: ${{ steps.claude.outputs.structured_output }}
+          EXEC: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          d="out/${{ matrix.variant }}__${{ matrix.setup }}__${{ matrix.run }}"
+          mkdir -p "$d"
+          printf '%s' "$OUT" > "$d/review.json"
+          [ -n "$EXEC" ] && [ -f "$EXEC" ] && cp "$EXEC" "$d/execution.json" || true
+          printf '{"variant":"%s","setup":"%s","run":%s}' "${{ matrix.variant }}" "${{ matrix.setup }}" "${{ matrix.run }}" > "$d/meta.json"
+          echo "===REVIEW_BEGIN==="; cat "$d/review.json"; echo; echo "===REVIEW_END==="
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ matrix.variant }}-${{ matrix.setup }}-${{ matrix.run }}
+          path: out/
+
+  collect:
+    needs: review
+    if: always()
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: review-*
+          merge-multiple: true
+      - run: python3 research/experiments/09_claude_reviews/collect.py artifacts reviews.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-reviews
+          path: reviews.json

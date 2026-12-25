@@ -1,0 +1,222 @@
+name: Research 17 AI-written proofs
+
+# Research only (Phase 10d, Experiment 17, D12). Three separate Claude runs per task: an author
+# writes the dbt change from a description, a CI reviewer decides whether a proof is needed, and
+# a CI prover writes the Lean model, claim and proof. research/ is removed before every run.
+# Started by hand only: it needs a CLAUDE_CODE_OAUTH_TOKEN secret and uses Claude credits.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-17-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-22.04
+    outputs:
+      authors: ${{ steps.m.outputs.authors }}
+      provers: ${{ steps.m.outputs.provers }}
+      model: ${{ steps.m.outputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open('research/experiments/17_ai_proofs/run.json'))
+          runs = range(1, c['runs'] + 1)
+          a = [{'task': t, 'run': r} for t in c['tasks'] for r in runs]
+          p = [{'task': t, 'claim': k, 'run': r} for t in c['proof_tasks'] for k in c['claims'] for r in runs]
+          print('authors=' + json.dumps({'include': a}))
+          print('provers=' + json.dumps({'include': p}))
+          print('model=' + c['model'])
+          PY
+
+  author:
+    needs: plan
+    name: author / ${{ matrix.task }} / run ${{ matrix.run }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.authors) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Prepare (removes research/)
+        run: python3 research/experiments/17_ai_proofs/prepare.py author "${{ matrix.task }}"
+      - name: Claude writes the change
+        uses: anthropics/claude-code-action@e64b670fe3349ddab6c8e02eb5d8fa3abfa981ae # v1.0.298
+        env:
+          DBT_PROFILES_DIR: .
+          DBT_SCHEMA: main
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Read work/INSTRUCTIONS.md and follow it."
+          claude_args: >-
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 60
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write,Edit,Bash(dbt:*)"
+      - name: Save the change
+        if: always()
+        run: |
+          d="out/${{ matrix.task }}__${{ matrix.run }}"
+          mkdir -p "$d"
+          git add -A transform || true
+          git diff --cached -- transform > "$d/author.patch"
+          [ -f work/PR_DESCRIPTION.md ] && cp work/PR_DESCRIPTION.md "$d/" || true
+          echo "===PATCH==="; cat "$d/author.patch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: author-${{ matrix.task }}-${{ matrix.run }}
+          path: out/
+
+  review:
+    needs: [plan, author]
+    if: always()
+    name: review / ${{ matrix.task }} / run ${{ matrix.run }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.authors) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: author-${{ matrix.task }}-${{ matrix.run }}
+          path: /tmp/author
+      - name: Prepare (applies the change, removes research/)
+        id: prep
+        run: |
+          echo "schema=$(tr -d '\n' < research/experiments/17_ai_proofs/prompts/reviewer_schema.json)" >> "$GITHUB_OUTPUT"
+          python3 research/experiments/17_ai_proofs/prepare.py review "${{ matrix.task }}" \
+            "/tmp/author/${{ matrix.task }}__${{ matrix.run }}/author.patch"
+      - name: Claude reviews
+        id: claude
+        uses: anthropics/claude-code-action@e64b670fe3349ddab6c8e02eb5d8fa3abfa981ae # v1.0.298
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Read work/INSTRUCTIONS.md and follow it."
+          claude_args: >-
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 30
+            --permission-mode default
+            --allowedTools Read,Glob,Grep
+            --json-schema '${{ steps.prep.outputs.schema }}'
+      - name: Save the review
+        if: always()
+        env:
+          OUT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          d="out/${{ matrix.task }}__${{ matrix.run }}"
+          mkdir -p "$d"
+          printf '%s' "$OUT" > "$d/review.json"
+          echo "===REVIEW==="; cat "$d/review.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ matrix.task }}-${{ matrix.run }}
+          path: out/
+
+  prove:
+    needs: [plan, author]
+    if: always()
+    name: prove / ${{ matrix.task }} / ${{ matrix.claim }} / run ${{ matrix.run }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.provers) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: author-${{ matrix.task }}-${{ matrix.run }}
+          path: /tmp/author
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare (applies the change, sets up the Lean project, removes research/)
+        id: prep
+        run: |
+          D=research/experiments/17_ai_proofs
+          cp $D/score.py $D/lean_scaffold/Claim_fixed.lean /tmp/
+          echo "schema=$(tr -d '\n' < $D/prompts/prover_schema.json)" >> "$GITHUB_OUTPUT"
+          python3 $D/prepare.py prove "${{ matrix.task }}" "${{ matrix.claim }}" \
+            "/tmp/author/${{ matrix.task }}__${{ matrix.run }}/author.patch"
+          cd work/lean && (lake build 2>&1 | tail -3 || true)
+      - name: Claude proves
+        id: claude
+        uses: anthropics/claude-code-action@e64b670fe3349ddab6c8e02eb5d8fa3abfa981ae # v1.0.298
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Read work/INSTRUCTIONS.md and follow it."
+          claude_args: >-
+            --model ${{ needs.plan.outputs.model }}
+            --max-turns 80
+            --permission-mode default
+            --allowedTools "Read,Glob,Grep,Write,Edit,Bash(lake:*),Bash(lean:*)"
+            --json-schema '${{ steps.prep.outputs.schema }}'
+      - name: Score and save
+        if: always()
+        env:
+          OUT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          d="out/${{ matrix.task }}__${{ matrix.claim }}__${{ matrix.run }}"
+          mkdir -p "$d"
+          printf '%s' "$OUT" > "$d/prover.json"
+          python3 /tmp/score.py work/lean "${{ matrix.claim }}" /tmp/Claim_fixed.lean "$d/prover.json" "$d/score.json" || true
+          mkdir -p "$d/lean" && cp -r work/lean/Proof work/lean/Proof.lean "$d/lean/" || true
+          echo "===PROVER==="; cat "$d/prover.json"; echo; echo "===SCORE==="; cat "$d/score.json" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prove-${{ matrix.task }}-${{ matrix.claim }}-${{ matrix.run }}
+          path: out/
+
+  collect:
+    needs: [review, prove]
+    if: always()
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - run: python3 research/experiments/17_ai_proofs/collect.py artifacts results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-results
+          path: |
+            results.json
+            artifacts/

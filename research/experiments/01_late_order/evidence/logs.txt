@@ -1,0 +1,255 @@
+
+$ GB_DB=incremental.duckdb /venv/bin/dbt seed
+17:17:43  Running with dbt=1.12.8
+17:17:44  Registered adapter: duckdb=1.11.1
+17:17:45  Found 9 models, 6 seeds, 20 data tests, 6 sources, 631 macros
+17:17:45  
+17:17:45  Concurrency: 4 threads (target='dev')
+17:17:45  
+17:17:45  1 of 6 START seed file main.raw_customers ...................................... [RUN]
+17:17:45  2 of 6 START seed file main.raw_items .......................................... [RUN]
+17:17:45  3 of 6 START seed file main.raw_orders ......................................... [RUN]
+17:17:45  4 of 6 START seed file main.raw_products ....................................... [RUN]
+17:17:46  4 of 6 OK loaded seed file main.raw_products ................................... [INSERT 10 in 1.06s]
+17:17:46  1 of 6 OK loaded seed file main.raw_customers .................................. [INSERT 942 in 1.11s]
+17:17:46  5 of 6 START seed file main.raw_stores ......................................... [RUN]
+17:17:46  6 of 6 START seed file main.raw_supplies ....................................... [RUN]
+17:17:47  2 of 6 OK loaded seed file main.raw_items ...................................... [INSERT 96067 in 1.90s]
+17:17:47  5 of 6 OK loaded seed file main.raw_stores ..................................... [INSERT 5 in 0.45s]
+17:17:47  6 of 6 OK loaded seed file main.raw_supplies ................................... [INSERT 65 in 0.53s]
+17:17:49  3 of 6 OK loaded seed file main.raw_orders ..................................... [INSERT 59199 in 4.29s]
+17:17:49  
+17:17:49  Finished running 6 seeds in 0 hours 0 minutes and 4.46 seconds (4.46s).
+17:17:49  
+17:17:49  Completed successfully
+17:17:49  
+17:17:49  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6
+
+$ GB_DB=incremental.duckdb /venv/bin/dbt build --exclude resource_type:seed
+17:17:53  Running with dbt=1.12.8
+17:17:54  Registered adapter: duckdb=1.11.1
+17:17:54  Found 9 models, 6 seeds, 20 data tests, 6 sources, 631 macros
+17:17:54  
+17:17:54  Concurrency: 4 threads (target='dev')
+17:17:54  
+17:17:55  1 of 29 START sql view model main.inlet_customers .............................. [RUN]
+17:17:55  2 of 29 START sql view model main.inlet_locations .............................. [RUN]
+17:17:55  3 of 29 START sql view model main.inlet_order_items ............................ [RUN]
+17:17:55  4 of 29 START sql view model main.inlet_orders ................................. [RUN]
+17:17:55  2 of 29 OK created sql view model main.inlet_locations ......................... [OK in 0.25s]
+17:17:55  1 of 29 OK created sql view model main.inlet_customers ......................... [OK in 0.25s]
+17:17:55  4 of 29 OK created sql view model main.inlet_orders ............................ [OK in 0.25s]
+17:17:55  3 of 29 OK created sql view model main.inlet_order_items ....................... [OK in 0.26s]
+17:17:55  5 of 29 START sql view model main.inlet_products ............................... [RUN]
+17:17:55  6 of 29 START sql view model main.inlet_supplies ............................... [RUN]
+17:17:55  8 of 29 START test unique_inlet_locations_location_id .......................... [RUN]
+17:17:55  7 of 29 START test not_null_inlet_locations_location_id ........................ [RUN]
+17:17:55  8 of 29 PASS unique_inlet_locations_location_id ................................ [PASS in 0.15s]
+17:17:55  5 of 29 OK created sql view model main.inlet_products .......................... [OK in 0.18s]
+17:17:55  7 of 29 PASS not_null_inlet_locations_location_id .............................. [PASS in 0.15s]
+17:17:55  6 of 29 OK created sql view model main.inlet_supplies .......................... [OK in 0.18s]
+17:17:55  11 of 29 START test not_null_inlet_order_items_order_item_id ................... [RUN]
+17:17:55  10 of 29 START test unique_inlet_customers_customer_id ......................... [RUN]
+17:17:55  9 of 29 START test not_null_inlet_customers_customer_id ........................ [RUN]
+17:17:55  12 of 29 START test not_null_inlet_orders_order_id ............................. [RUN]
+17:17:55  11 of 29 PASS not_null_inlet_order_items_order_item_id ......................... [PASS in 0.08s]
+17:17:55  10 of 29 PASS unique_inlet_customers_customer_id ............................... [PASS in 0.08s]
+17:17:55  13 of 29 START test unique_inlet_order_items_order_item_id ..................... [RUN]
+17:17:55  14 of 29 START test unique_inlet_orders_order_id ............................... [RUN]
+17:17:55  9 of 29 PASS not_null_inlet_customers_customer_id .............................. [PASS in 0.09s]
+17:17:55  12 of 29 PASS not_null_inlet_orders_order_id ................................... [PASS in 0.07s]
+17:17:55  15 of 29 START test not_null_inlet_products_product_id ......................... [RUN]
+17:17:55  16 of 29 START test unique_inlet_products_product_id ........................... [RUN]
+17:17:55  15 of 29 PASS not_null_inlet_products_product_id ............................... [PASS in 0.06s]
+17:17:55  13 of 29 PASS unique_inlet_order_items_order_item_id ........................... [PASS in 0.10s]
+17:17:55  16 of 29 PASS unique_inlet_products_product_id ................................. [PASS in 0.05s]
+17:17:55  17 of 29 START test not_null_inlet_supplies_supply_uuid ........................ [RUN]
+17:17:55  18 of 29 START test unique_inlet_supplies_supply_uuid .......................... [RUN]
+17:17:55  14 of 29 PASS unique_inlet_orders_order_id ..................................... [PASS in 0.13s]
+17:17:55  19 of 29 START sql table model main.fct_customer_order_history ................. [RUN]
+17:17:55  18 of 29 PASS unique_inlet_supplies_supply_uuid ................................ [PASS in 0.09s]
+17:17:55  17 of 29 PASS not_null_inlet_supplies_supply_uuid .............................. [PASS in 0.13s]
+17:17:55  20 of 29 START sql incremental model main.orders ............................... [RUN]
+17:17:56  19 of 29 OK created sql table model main.fct_customer_order_history ............ [OK in 0.24s]
+17:17:56  20 of 29 OK created sql incremental model main.orders .......................... [OK in 0.27s]
+17:17:56  21 of 29 START test dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [RUN]
+17:17:56  22 of 29 START test dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [RUN]
+17:17:56  23 of 29 START test not_null_orders_order_id ................................... [RUN]
+17:17:56  24 of 29 START test relationships_orders_customer_id__customer_id__ref_inlet_customers_  [RUN]
+17:17:56  23 of 29 PASS not_null_orders_order_id ......................................... [PASS in 0.12s]
+17:17:56  21 of 29 PASS dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [PASS in 0.12s]
+17:17:56  22 of 29 PASS dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [PASS in 0.12s]
+17:17:56  25 of 29 START test unique_orders_order_id ..................................... [RUN]
+17:17:56  24 of 29 PASS relationships_orders_customer_id__customer_id__ref_inlet_customers_  [PASS in 0.13s]
+17:17:56  25 of 29 PASS unique_orders_order_id ........................................... [PASS in 0.03s]
+17:17:56  26 of 29 START sql table model main.customers .................................. [RUN]
+17:17:56  26 of 29 OK created sql table model main.customers ............................. [OK in 0.15s]
+17:17:56  27 of 29 START test accepted_values_customers_customer_type__new__returning .... [RUN]
+17:17:56  29 of 29 START test unique_customers_customer_id ............................... [RUN]
+17:17:56  28 of 29 START test not_null_customers_customer_id ............................. [RUN]
+17:17:56  29 of 29 PASS unique_customers_customer_id ..................................... [PASS in 0.08s]
+17:17:56  27 of 29 PASS accepted_values_customers_customer_type__new__returning .......... [PASS in 0.08s]
+17:17:56  28 of 29 PASS not_null_customers_customer_id ................................... [PASS in 0.07s]
+17:17:56  
+17:17:56  Finished running 1 incremental model, 2 table models, 20 data tests, 6 view models in 0 hours 0 minutes and 1.65 seconds (1.65s).
+17:17:56  
+17:17:56  Completed successfully
+17:17:56  
+17:17:56  Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29
+
+$ GB_DB=incremental.duckdb /venv/bin/dbt build --exclude resource_type:seed
+17:18:00  Running with dbt=1.12.8
+17:18:01  Registered adapter: duckdb=1.11.1
+17:18:01  Found 9 models, 6 seeds, 20 data tests, 6 sources, 631 macros
+17:18:01  
+17:18:01  Concurrency: 4 threads (target='dev')
+17:18:01  
+17:18:02  1 of 29 START sql view model main.inlet_customers .............................. [RUN]
+17:18:02  2 of 29 START sql view model main.inlet_locations .............................. [RUN]
+17:18:02  3 of 29 START sql view model main.inlet_order_items ............................ [RUN]
+17:18:02  4 of 29 START sql view model main.inlet_orders ................................. [RUN]
+17:18:02  1 of 29 OK created sql view model main.inlet_customers ......................... [OK in 0.30s]
+17:18:02  2 of 29 OK created sql view model main.inlet_locations ......................... [OK in 0.31s]
+17:18:02  5 of 29 START sql view model main.inlet_products ............................... [RUN]
+17:18:02  6 of 29 START sql view model main.inlet_supplies ............................... [RUN]
+17:18:02  3 of 29 OK created sql view model main.inlet_order_items ....................... [OK in 0.32s]
+17:18:02  7 of 29 START test not_null_inlet_customers_customer_id ........................ [RUN]
+17:18:02  4 of 29 OK created sql view model main.inlet_orders ............................ [OK in 0.36s]
+17:18:02  8 of 29 START test unique_inlet_customers_customer_id .......................... [RUN]
+17:18:02  7 of 29 PASS not_null_inlet_customers_customer_id .............................. [PASS in 0.19s]
+17:18:02  9 of 29 START test not_null_inlet_locations_location_id ........................ [RUN]
+17:18:02  8 of 29 PASS unique_inlet_customers_customer_id ................................ [PASS in 0.16s]
+17:18:02  6 of 29 OK created sql view model main.inlet_supplies .......................... [OK in 0.24s]
+17:18:02  10 of 29 START test unique_inlet_locations_location_id ......................... [RUN]
+17:18:02  5 of 29 OK created sql view model main.inlet_products .......................... [OK in 0.25s]
+17:18:02  11 of 29 START test not_null_inlet_order_items_order_item_id ................... [RUN]
+17:18:02  12 of 29 START test unique_inlet_order_items_order_item_id ..................... [RUN]
+17:18:02  9 of 29 PASS not_null_inlet_locations_location_id .............................. [PASS in 0.09s]
+17:18:02  13 of 29 START test not_null_inlet_orders_order_id ............................. [RUN]
+17:18:02  11 of 29 PASS not_null_inlet_order_items_order_item_id ......................... [PASS in 0.08s]
+17:18:02  14 of 29 START test unique_inlet_orders_order_id ............................... [RUN]
+17:18:02  12 of 29 PASS unique_inlet_order_items_order_item_id ........................... [PASS in 0.09s]
+17:18:02  10 of 29 PASS unique_inlet_locations_location_id ............................... [PASS in 0.13s]
+17:18:02  15 of 29 START test not_null_inlet_supplies_supply_uuid ........................ [RUN]
+17:18:02  16 of 29 START test unique_inlet_supplies_supply_uuid .......................... [RUN]
+17:18:02  14 of 29 PASS unique_inlet_orders_order_id ..................................... [PASS in 0.10s]
+17:18:02  13 of 29 PASS not_null_inlet_orders_order_id ................................... [PASS in 0.11s]
+17:18:02  17 of 29 START test not_null_inlet_products_product_id ......................... [RUN]
+17:18:02  18 of 29 START test unique_inlet_products_product_id ........................... [RUN]
+17:18:02  15 of 29 PASS not_null_inlet_supplies_supply_uuid .............................. [PASS in 0.10s]
+17:18:02  19 of 29 START sql table model main.fct_customer_order_history ................. [RUN]
+17:18:02  16 of 29 PASS unique_inlet_supplies_supply_uuid ................................ [PASS in 0.17s]
+17:18:02  17 of 29 PASS not_null_inlet_products_product_id ............................... [PASS in 0.15s]
+17:18:02  18 of 29 PASS unique_inlet_products_product_id ................................. [PASS in 0.15s]
+17:18:02  20 of 29 START sql incremental model main.orders ............................... [RUN]
+17:18:03  19 of 29 OK created sql table model main.fct_customer_order_history ............ [OK in 0.31s]
+17:18:03  20 of 29 OK created sql incremental model main.orders .......................... [OK in 0.28s]
+17:18:03  21 of 29 START test dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [RUN]
+17:18:03  22 of 29 START test dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [RUN]
+17:18:03  23 of 29 START test not_null_orders_order_id ................................... [RUN]
+17:18:03  24 of 29 START test relationships_orders_customer_id__customer_id__ref_inlet_customers_  [RUN]
+17:18:03  23 of 29 PASS not_null_orders_order_id ......................................... [PASS in 0.12s]
+17:18:03  25 of 29 START test unique_orders_order_id ..................................... [RUN]
+17:18:03  21 of 29 PASS dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [PASS in 0.13s]
+17:18:03  22 of 29 PASS dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [PASS in 0.14s]
+17:18:03  24 of 29 PASS relationships_orders_customer_id__customer_id__ref_inlet_customers_  [PASS in 0.14s]
+17:18:03  25 of 29 PASS unique_orders_order_id ........................................... [PASS in 0.04s]
+17:18:03  26 of 29 START sql table model main.customers .................................. [RUN]
+17:18:03  26 of 29 OK created sql table model main.customers ............................. [OK in 0.05s]
+17:18:03  27 of 29 START test accepted_values_customers_customer_type__new__returning .... [RUN]
+17:18:03  28 of 29 START test not_null_customers_customer_id ............................. [RUN]
+17:18:03  29 of 29 START test unique_customers_customer_id ............................... [RUN]
+17:18:03  28 of 29 PASS not_null_customers_customer_id ................................... [PASS in 0.07s]
+17:18:03  29 of 29 PASS unique_customers_customer_id ..................................... [PASS in 0.06s]
+17:18:03  27 of 29 PASS accepted_values_customers_customer_type__new__returning .......... [PASS in 0.09s]
+17:18:03  
+17:18:03  Finished running 1 incremental model, 2 table models, 20 data tests, 6 view models in 0 hours 0 minutes and 1.74 seconds (1.74s).
+17:18:03  
+17:18:03  Completed successfully
+17:18:03  
+17:18:03  Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29
+
+$ GB_DB=full_refresh.duckdb /venv/bin/dbt build --exclude resource_type:seed --full-refresh
+17:18:07  Running with dbt=1.12.8
+17:18:07  Registered adapter: duckdb=1.11.1
+17:18:08  Unable to do partial parsing because profile has changed
+17:18:11  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on 'customers' in
+package 'great_bay' (models/L3_coves/_models.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+17:18:11  Found 9 models, 6 seeds, 20 data tests, 6 sources, 631 macros
+17:18:11  
+17:18:11  Concurrency: 4 threads (target='dev')
+17:18:11  
+17:18:11  1 of 29 START sql view model main.inlet_customers .............................. [RUN]
+17:18:11  2 of 29 START sql view model main.inlet_locations .............................. [RUN]
+17:18:11  3 of 29 START sql view model main.inlet_order_items ............................ [RUN]
+17:18:11  4 of 29 START sql view model main.inlet_orders ................................. [RUN]
+17:18:12  2 of 29 OK created sql view model main.inlet_locations ......................... [OK in 0.28s]
+17:18:12  4 of 29 OK created sql view model main.inlet_orders ............................ [OK in 0.28s]
+17:18:12  1 of 29 OK created sql view model main.inlet_customers ......................... [OK in 0.29s]
+17:18:12  3 of 29 OK created sql view model main.inlet_order_items ....................... [OK in 0.29s]
+17:18:12  5 of 29 START sql view model main.inlet_products ............................... [RUN]
+17:18:12  6 of 29 START sql view model main.inlet_supplies ............................... [RUN]
+17:18:12  7 of 29 START test not_null_inlet_locations_location_id ........................ [RUN]
+17:18:12  8 of 29 START test unique_inlet_locations_location_id .......................... [RUN]
+17:18:12  7 of 29 PASS not_null_inlet_locations_location_id .............................. [PASS in 0.14s]
+17:18:12  8 of 29 PASS unique_inlet_locations_location_id ................................ [PASS in 0.14s]
+17:18:12  9 of 29 START test not_null_inlet_orders_order_id .............................. [RUN]
+17:18:12  10 of 29 START test unique_inlet_orders_order_id ............................... [RUN]
+17:18:12  5 of 29 OK created sql view model main.inlet_products .......................... [OK in 0.17s]
+17:18:12  11 of 29 START test not_null_inlet_customers_customer_id ....................... [RUN]
+17:18:12  6 of 29 OK created sql view model main.inlet_supplies .......................... [OK in 0.23s]
+17:18:12  9 of 29 PASS not_null_inlet_orders_order_id .................................... [PASS in 0.08s]
+17:18:12  13 of 29 START test not_null_inlet_order_items_order_item_id ................... [RUN]
+17:18:12  12 of 29 START test unique_inlet_customers_customer_id ......................... [RUN]
+17:18:12  11 of 29 PASS not_null_inlet_customers_customer_id ............................. [PASS in 0.08s]
+17:18:12  10 of 29 PASS unique_inlet_orders_order_id ..................................... [PASS in 0.11s]
+17:18:12  14 of 29 START test unique_inlet_order_items_order_item_id ..................... [RUN]
+17:18:12  15 of 29 START test not_null_inlet_products_product_id ......................... [RUN]
+17:18:12  13 of 29 PASS not_null_inlet_order_items_order_item_id ......................... [PASS in 0.09s]
+17:18:12  16 of 29 START test unique_inlet_products_product_id ........................... [RUN]
+17:18:12  12 of 29 PASS unique_inlet_customers_customer_id ............................... [PASS in 0.10s]
+17:18:12  17 of 29 START test not_null_inlet_supplies_supply_uuid ........................ [RUN]
+17:18:12  14 of 29 PASS unique_inlet_order_items_order_item_id ........................... [PASS in 0.10s]
+17:18:12  15 of 29 PASS not_null_inlet_products_product_id ............................... [PASS in 0.09s]
+17:18:12  18 of 29 START test unique_inlet_supplies_supply_uuid .......................... [RUN]
+17:18:12  19 of 29 START sql table model main.fct_customer_order_history ................. [RUN]
+17:18:12  16 of 29 PASS unique_inlet_products_product_id ................................. [PASS in 0.18s]
+17:18:12  17 of 29 PASS not_null_inlet_supplies_supply_uuid .............................. [PASS in 0.17s]
+17:18:12  18 of 29 PASS unique_inlet_supplies_supply_uuid ................................ [PASS in 0.14s]
+17:18:12  20 of 29 START sql incremental model main.orders ............................... [RUN]
+17:18:12  19 of 29 OK created sql table model main.fct_customer_order_history ............ [OK in 0.31s]
+17:18:13  20 of 29 OK created sql incremental model main.orders .......................... [OK in 1.15s]
+17:18:13  21 of 29 START test dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [RUN]
+17:18:13  22 of 29 START test dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [RUN]
+17:18:13  23 of 29 START test not_null_orders_order_id ................................... [RUN]
+17:18:13  24 of 29 START test relationships_orders_customer_id__customer_id__ref_inlet_customers_  [RUN]
+17:18:14  24 of 29 PASS relationships_orders_customer_id__customer_id__ref_inlet_customers_  [PASS in 0.09s]
+17:18:14  22 of 29 PASS dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [PASS in 0.10s]
+17:18:14  23 of 29 PASS not_null_orders_order_id ......................................... [PASS in 0.10s]
+17:18:14  25 of 29 START test unique_orders_order_id ..................................... [RUN]
+17:18:14  21 of 29 PASS dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [PASS in 0.11s]
+17:18:14  25 of 29 PASS unique_orders_order_id ........................................... [PASS in 0.03s]
+17:18:14  26 of 29 START sql table model main.customers .................................. [RUN]
+17:18:14  26 of 29 OK created sql table model main.customers ............................. [OK in 0.05s]
+17:18:14  27 of 29 START test accepted_values_customers_customer_type__new__returning .... [RUN]
+17:18:14  28 of 29 START test not_null_customers_customer_id ............................. [RUN]
+17:18:14  29 of 29 START test unique_customers_customer_id ............................... [RUN]
+17:18:14  29 of 29 PASS unique_customers_customer_id ..................................... [PASS in 0.05s]
+17:18:14  27 of 29 PASS accepted_values_customers_customer_type__new__returning .......... [PASS in 0.06s]
+17:18:14  28 of 29 PASS not_null_customers_customer_id ................................... [PASS in 0.07s]
+17:18:14  
+17:18:14  Finished running 1 incremental model, 2 table models, 20 data tests, 6 view models in 0 hours 0 minutes and 2.44 seconds (2.44s).
+17:18:14  
+17:18:14  Completed successfully
+17:18:14  
+17:18:14  Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29
+17:18:14  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 4 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

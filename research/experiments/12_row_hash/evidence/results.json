@@ -1,0 +1,3049 @@
+{
+ "trials": 20,
+ "seeds": [
+  2000,
+  2019
+ ],
+ "row_hash": "hash(cast(id as varchar), cast(customer as varchar), cast(store_id as varchar), cast(ordered_at as timestamp), cast(subtotal as bigint), cast(tax_paid as bigint), cast(order_total as bigint)) as row_hash",
+ "histories": {
+  "edge_delete_old": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "edge_delete_with_new_order": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "edge_delete_newest": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "edge_delete_hidden_by_late": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "edge_corrections_cancel": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "edge_clean": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "deletes_seed2000": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2000": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "deletes_seed2001": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2001": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "deletes_seed2002": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2002": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "deletes_seed2003": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2003": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2004": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 7,
+     "hash_diff_rows": 7,
+     "localized_rows": 7,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2004": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2005": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2005": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2006": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2006": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2007": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2007": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2008": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2008": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2009": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 6,
+     "hash_diff_rows": 6,
+     "localized_rows": 6,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 7,
+     "hash_diff_rows": 7,
+     "localized_rows": 7,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 8,
+     "hash_diff_rows": 8,
+     "localized_rows": 8,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2009": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 6,
+     "hash_diff_rows": 6,
+     "localized_rows": 6,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 9,
+     "hash_diff_rows": 9,
+     "localized_rows": 9,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 10,
+     "hash_diff_rows": 10,
+     "localized_rows": 10,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2010": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2010": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2011": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 7,
+     "hash_diff_rows": 7,
+     "localized_rows": 7,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 11,
+     "hash_diff_rows": 11,
+     "localized_rows": 11,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2011": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 8,
+     "hash_diff_rows": 8,
+     "localized_rows": 8,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 12,
+     "hash_diff_rows": 12,
+     "localized_rows": 12,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2012": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2012": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2013": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2013": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2014": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 8,
+     "hash_diff_rows": 8,
+     "localized_rows": 8,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 8,
+     "hash_diff_rows": 8,
+     "localized_rows": 8,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2014": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 6,
+     "hash_diff_rows": 6,
+     "localized_rows": 6,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 11,
+     "hash_diff_rows": 11,
+     "localized_rows": 11,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 12,
+     "hash_diff_rows": 12,
+     "localized_rows": 12,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": true,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2015": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2015": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 3,
+     "hash_diff_rows": 3,
+     "localized_rows": 3,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2016": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2016": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2017": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2017": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    }
+   ]
+  },
+  "deletes_seed2018": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 1,
+     "hash_diff_rows": 1,
+     "localized_rows": 1,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2018": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "deletes_seed2019": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 6,
+     "hash_diff_rows": 6,
+     "localized_rows": 6,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  },
+  "late_corrections_seed2019": {
+   "runs": [
+    {
+     "run": 0,
+     "dbt_ok": true,
+     "wrong": false,
+     "wrong_rows": 0,
+     "hash_diff_rows": 0,
+     "localized_rows": 0,
+     "fails": {
+      "hash_total": false,
+      "hash_monthly": false,
+      "monthly_totals": false,
+      "newest_matches": false,
+      "hash_localized": false
+     }
+    },
+    {
+     "run": 1,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 2,
+     "hash_diff_rows": 2,
+     "localized_rows": 2,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 2,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 4,
+     "hash_diff_rows": 4,
+     "localized_rows": 4,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    },
+    {
+     "run": 3,
+     "dbt_ok": true,
+     "wrong": true,
+     "wrong_rows": 5,
+     "hash_diff_rows": 5,
+     "localized_rows": 5,
+     "fails": {
+      "hash_total": true,
+      "hash_monthly": true,
+      "monthly_totals": true,
+      "newest_matches": false,
+      "hash_localized": true
+     }
+    }
+   ]
+  }
+ },
+ "summary": {
+  "per_run": {
+   "hash_total": {
+    "right_quiet": 87,
+    "wrong_caught": 97
+   },
+   "hash_monthly": {
+    "right_quiet": 87,
+    "wrong_caught": 97
+   },
+   "hash_localized": {
+    "right_quiet": 87,
+    "wrong_caught": 97
+   },
+   "monthly_totals": {
+    "right_quiet": 87,
+    "wrong_caught": 91,
+    "wrong_missed": 6
+   },
+   "newest_matches": {
+    "right_quiet": 87,
+    "wrong_missed": 77,
+    "wrong_caught": 20
+   }
+  },
+  "per_history": {
+   "hash_total": {
+    "histories_wrong": 40,
+    "histories_caught": 40
+   },
+   "hash_monthly": {
+    "histories_wrong": 40,
+    "histories_caught": 40
+   },
+   "hash_localized": {
+    "histories_wrong": 40,
+    "histories_caught": 40
+   },
+   "monthly_totals": {
+    "histories_wrong": 40,
+    "histories_caught": 37
+   },
+   "newest_matches": {
+    "histories_wrong": 40,
+    "histories_caught": 7
+   }
+  },
+  "localization": {
+   "localized_equals_full_hash_scan": 184
+  }
+ },
+ "cost_x1": {
+  "scale": 1,
+  "orders": 59199,
+  "median_ms": {
+   "hash_total": 234.8,
+   "hash_monthly": 240.7,
+   "monthly_totals": 149.0,
+   "newest_matches": 81.2,
+   "hash_localized": 639.6,
+   "row_level": 1042.7,
+   "scan_inlet_sum_total": 154.9,
+   "scan_inlet_sum_hash": 73.1
+  },
+  "full_refresh_s": 7.33,
+  "one_delete_caught": {
+   "hash_total": true,
+   "hash_monthly": true,
+   "monthly_totals": true,
+   "newest_matches": false,
+   "hash_localized": true
+  }
+ },
+ "cost_x10": {
+  "scale": 10,
+  "orders": 591990,
+  "median_ms": {
+   "hash_total": 1676.5,
+   "hash_monthly": 1429.9,
+   "monthly_totals": 1117.2,
+   "newest_matches": 718.0,
+   "hash_localized": 3935.1,
+   "row_level": 10474.6,
+   "scan_inlet_sum_total": 716.8,
+   "scan_inlet_sum_hash": 1029.4
+  },
+  "full_refresh_s": 10.44,
+  "one_delete_caught": {
+   "hash_total": true,
+   "hash_monthly": true,
+   "monthly_totals": true,
+   "newest_matches": false,
+   "hash_localized": true
+  }
+ }
+}

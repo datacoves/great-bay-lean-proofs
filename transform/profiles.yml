@@ -1,0 +1,7 @@
+great_bay:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('GB_DB', 'great_bay.duckdb') }}"
+      threads: 4

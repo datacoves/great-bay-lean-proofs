@@ -1,0 +1,2452 @@
+{
+  "price_change": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 4980,
+        "example_ids": [
+          "0000e9fd-0c07-411c-b917-3bb4228c7682",
+          "000c1776-82db-479f-b3ba-e44c2ce05bc4",
+          "0018f66d-1294-4249-bd53-694ebf5c09c7",
+          "00193f3d-1d93-4223-9cc6-125acba2b755",
+          "0020e6a2-3e3a-41ad-8872-6fd8d462faf8"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718208.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336948.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 723691.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 342431.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 5483.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 5483.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718207.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336947.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718207.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336947.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "late_items": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 1,
+        "example_ids": [
+          "exp11-late"
+        ],
+        "incremental_totals": {
+          "rows": 59202,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 2,
+          "count_food_items": 1,
+          "count_drink_items": 1,
+          "subtotal": 16.0,
+          "subtotal_food_items": 5.0,
+          "subtotal_drink_items": 11.0,
+          "order_cost": 4.26,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              null,
+              null,
+              null,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "late_items_5d": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 1,
+        "example_ids": [
+          "exp11-late"
+        ],
+        "incremental_totals": {
+          "rows": 59203,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 718238.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 336968.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 2,
+          "count_food_items": 1,
+          "count_drink_items": 1,
+          "subtotal": 16.0,
+          "subtotal_food_items": 5.0,
+          "subtotal_drink_items": 11.0,
+          "order_cost": 4.26,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-06 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-07 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              null,
+              null,
+              null,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-06 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-07 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 718238.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 336968.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 718238.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 336968.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-06 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-07 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-06 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-07 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:15:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "late_order": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 1,
+        "example_ids": [
+          "exp11-late"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 1,
+          "count_items": 2,
+          "count_food_items": 1,
+          "count_drink_items": 1,
+          "subtotal": 16.0,
+          "subtotal_food_items": 5.0,
+          "subtotal_drink_items": 11.0,
+          "order_cost": 4.26,
+          "order_total": 18.02,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-late",
+              "2017-09-01 09:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "correction": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 1,
+        "example_ids": [
+          "exp11-old"
+        ],
+        "incremental_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756395.46,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756401.82,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 6.36,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-old",
+              "2017-09-01 12:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-old",
+              "2017-09-01 12:00:00",
+              2,
+              16.0,
+              4.26,
+              24.3799991607666,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756401.82,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59202,
+          "count_items": 96073,
+          "count_food_items": 28059,
+          "count_drink_items": 68014,
+          "subtotal": 718222.0,
+          "subtotal_food_items": 381265.0,
+          "subtotal_drink_items": 336957.0,
+          "order_cost": 149812.08,
+          "order_total": 756401.82,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-old",
+              "2017-09-01 12:00:00",
+              2,
+              16.0,
+              4.26,
+              24.3799991607666,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-old",
+              "2017-09-01 12:00:00",
+              2,
+              16.0,
+              4.26,
+              24.3799991607666,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "supply_cost_change": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 4980,
+        "example_ids": [
+          "0000e9fd-0c07-411c-b917-3bb4228c7682",
+          "000c1776-82db-479f-b3ba-e44c2ce05bc4",
+          "0018f66d-1294-4249-bd53-694ebf5c09c7",
+          "00193f3d-1d93-4223-9cc6-125acba2b755",
+          "0020e6a2-3e3a-41ad-8872-6fd8d462faf8"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149809.22,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 153647.32,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 3838.1,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149808.52,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149808.52,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.96,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "location_rename": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 20535,
+        "example_ids": [
+          "000a5720-e6d4-4ed1-8faa-79e5cab7c169",
+          "000b4456-98a7-487b-a8ac-2c0a46f1a895",
+          "00102236-0f43-476c-9433-ba70e1860d60",
+          "0010d8bf-0b51-411b-91ba-6164e0e5663a",
+          "0018f66d-1294-4249-bd53-694ebf5c09c7"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 3
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": -1
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 3
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 3
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Brooklyn Heights"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "empty_first_run": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 59201,
+        "example_ids": [
+          "0000574c-bd0b-4112-a6de-50e1a732b8b0",
+          "0000e9fd-0c07-411c-b917-3bb4228c7682",
+          "0001d843-679c-492a-a8db-a9815951a7f4",
+          "0001e118-6206-4b8d-9524-a1ddaf833068",
+          "00037d5f-1496-4b86-8076-838f382fd9f3"
+        ],
+        "incremental_totals": {
+          "rows": 0,
+          "count_items": null,
+          "count_food_items": null,
+          "count_drink_items": null,
+          "subtotal": null,
+          "subtotal_food_items": null,
+          "subtotal_drink_items": null,
+          "order_cost": null,
+          "order_total": null,
+          "location_names": 0
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 59201,
+          "count_items": [
+            null,
+            96071
+          ],
+          "count_food_items": [
+            null,
+            28058
+          ],
+          "count_drink_items": [
+            null,
+            68013
+          ],
+          "subtotal": [
+            null,
+            718206.0
+          ],
+          "subtotal_food_items": [
+            null,
+            381260.0
+          ],
+          "subtotal_drink_items": [
+            null,
+            336946.0
+          ],
+          "order_cost": [
+            null,
+            149807.82
+          ],
+          "order_total": [
+            null,
+            756377.44
+          ],
+          "location_names": 2
+        },
+        "exp11_orders": {
+          "i": [],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 0,
+        "example_ids": [],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718206.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336946.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 0.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 0.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "backdated_change": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 4980,
+        "example_ids": [
+          "0000e9fd-0c07-411c-b917-3bb4228c7682",
+          "000c1776-82db-479f-b3ba-e44c2ce05bc4",
+          "0018f66d-1294-4249-bd53-694ebf5c09c7",
+          "00193f3d-1d93-4223-9cc6-125acba2b755",
+          "0020e6a2-3e3a-41ad-8872-6fd8d462faf8"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718208.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336948.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 723691.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 342431.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 5483.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 5483.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 385,
+        "example_ids": [
+          "010b6107-214a-49ee-8935-feb90909570d",
+          "03346eba-db6e-4efd-82db-411208876c57",
+          "04628d25-9c0c-4054-8eed-7930cc95945c",
+          "04a33f4b-a767-4d85-a2ed-cc7194d9d4ef",
+          "04e72735-c6a4-4d36-a853-d321a9f9f771"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718208.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336948.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718633.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 337373.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 425.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 425.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "future_dated": {
+    "original": {
+      "builds": [
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        },
+        {
+          "returncode": 0,
+          "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+          "failed": []
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+        "failed": []
+      },
+      "comparison": {
+        "rows_differing": 4983,
+        "example_ids": [
+          "0000e9fd-0c07-411c-b917-3bb4228c7682",
+          "000c1776-82db-479f-b3ba-e44c2ce05bc4",
+          "0018f66d-1294-4249-bd53-694ebf5c09c7",
+          "00193f3d-1d93-4223-9cc6-125acba2b755",
+          "0020e6a2-3e3a-41ad-8872-6fd8d462faf8"
+        ],
+        "incremental_totals": {
+          "rows": 59201,
+          "count_items": 96071,
+          "count_food_items": 28058,
+          "count_drink_items": 68013,
+          "subtotal": 718207.0,
+          "subtotal_food_items": 381260.0,
+          "subtotal_drink_items": 336947.0,
+          "order_cost": 149807.82,
+          "order_total": 756377.44,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 723725.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 342455.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 2,
+          "count_items": 4,
+          "count_food_items": 2,
+          "count_drink_items": 2,
+          "subtotal": 5518.0,
+          "subtotal_food_items": 10.0,
+          "subtotal_drink_items": 5508.0,
+          "order_cost": 8.52,
+          "order_total": 36.04,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-future",
+              "2017-09-05 12:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-03 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-future",
+              "2017-09-05 12:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    },
+    "corrected": {
+      "builds": [
+        {
+          "returncode": 1,
+          "summary": "Done. PASS=28 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": [
+            "1 assert_orders_not_future_dated ................................. [FAIL 1 in 0.10s]"
+          ]
+        },
+        {
+          "returncode": 1,
+          "summary": "Done. PASS=28 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": [
+            "1 assert_orders_not_future_dated ................................. [FAIL 1 in 0.10s]"
+          ]
+        },
+        {
+          "returncode": 1,
+          "summary": "Done. PASS=28 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=33",
+          "failed": [
+            "1 assert_orders_not_future_dated ................................. [FAIL 1 in 0.17s]"
+          ]
+        }
+      ],
+      "baseline_build": {
+        "returncode": 0,
+        "summary": "Done. PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": []
+      },
+      "full_refresh_build": {
+        "returncode": 1,
+        "summary": "Done. PASS=28 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=33",
+        "failed": [
+          "1 assert_orders_not_future_dated ................................. [FAIL 1 in 0.10s]"
+        ]
+      },
+      "comparison": {
+        "rows_differing": 1,
+        "example_ids": [
+          "exp11-future"
+        ],
+        "incremental_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 718239.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 336969.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "full_refresh_totals": {
+          "rows": 59203,
+          "count_items": 96075,
+          "count_food_items": 28060,
+          "count_drink_items": 68015,
+          "subtotal": 718240.0,
+          "subtotal_food_items": 381270.0,
+          "subtotal_drink_items": 336970.0,
+          "order_cost": 149816.34,
+          "order_total": 756413.48,
+          "location_names": 2
+        },
+        "difference_full_minus_incremental": {
+          "rows": 0,
+          "count_items": 0,
+          "count_food_items": 0,
+          "count_drink_items": 0,
+          "subtotal": 1.0,
+          "subtotal_food_items": 0.0,
+          "subtotal_drink_items": 1.0,
+          "order_cost": 0.0,
+          "order_total": 0.0,
+          "location_names": 0
+        },
+        "exp11_orders": {
+          "i": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-03 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-future",
+              "2017-09-05 12:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ],
+          "f": [
+            [
+              "exp11-b",
+              "2017-09-01 18:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-c",
+              "2017-09-02 10:00:00",
+              2,
+              16.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-d",
+              "2017-09-03 10:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ],
+            [
+              "exp11-future",
+              "2017-09-05 12:00:00",
+              2,
+              17.0,
+              4.26,
+              18.020000457763672,
+              "Philadelphia"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "orders: process new and changed orders",
+  "description": "Instead of a date cutoff, each run compares the source with the table and processes any order that is new or whose total or date changed. This picks up late orders and corrections.",
+  "files": [
+    {
+      "path": "transform/models/L2_bays/orders.sql",
+      "new_file": false,
+      "stem": "transform__models__L2_bays__orders.sql"
+    }
+  ]
+}

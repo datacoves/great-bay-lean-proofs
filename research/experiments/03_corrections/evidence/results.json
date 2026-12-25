@@ -1,0 +1,178 @@
+{
+  "original": {
+    "lookback_days": 0,
+    "reconciliation_tests": false,
+    "seed": {
+      "returncode": 0,
+      "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+      "failed_tests": []
+    },
+    "baseline_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "watermark_before_batch2": "2017-08-31 19:32:00",
+    "incremental_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "full_refresh_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "incremental": {
+      "corrected_1_5d_order_total": 4.24,
+      "corrected_31d_order_total": 4.24,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756359.42
+    },
+    "full_refresh": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 10.6,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756372.14
+    },
+    "difference_full_minus_incremental": {
+      "orders": 0,
+      "revenue": 12.72
+    }
+  },
+  "original_tests": {
+    "lookback_days": 0,
+    "reconciliation_tests": true,
+    "seed": {
+      "returncode": 0,
+      "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+      "failed_tests": []
+    },
+    "baseline_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=31 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": []
+    },
+    "watermark_before_batch2": "2017-08-31 19:32:00",
+    "incremental_build": {
+      "returncode": 1,
+      "summary": "Done. PASS=26 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": [
+        "2 reconcile_order_amounts_to_source .............................. [FAIL 2 in 0.11s]"
+      ]
+    },
+    "full_refresh_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=31 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": []
+    },
+    "incremental": {
+      "corrected_1_5d_order_total": 4.24,
+      "corrected_31d_order_total": 4.24,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756359.42
+    },
+    "full_refresh": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 10.6,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756372.14
+    },
+    "difference_full_minus_incremental": {
+      "orders": 0,
+      "revenue": 12.72
+    }
+  },
+  "lookback": {
+    "lookback_days": 3,
+    "reconciliation_tests": false,
+    "seed": {
+      "returncode": 0,
+      "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+      "failed_tests": []
+    },
+    "baseline_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "watermark_before_batch2": "2017-08-31 19:32:00",
+    "incremental_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "full_refresh_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29",
+      "failed_tests": []
+    },
+    "incremental": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 4.24,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756365.78
+    },
+    "full_refresh": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 10.6,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756372.14
+    },
+    "difference_full_minus_incremental": {
+      "orders": 0,
+      "revenue": 6.36
+    }
+  },
+  "lookback_tests": {
+    "lookback_days": 3,
+    "reconciliation_tests": true,
+    "seed": {
+      "returncode": 0,
+      "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+      "failed_tests": []
+    },
+    "baseline_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=31 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": []
+    },
+    "watermark_before_batch2": "2017-08-31 19:32:00",
+    "incremental_build": {
+      "returncode": 1,
+      "summary": "Done. PASS=26 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": [
+        "1 reconcile_order_amounts_to_source .............................. [FAIL 1 in 1.13s]"
+      ]
+    },
+    "full_refresh_build": {
+      "returncode": 0,
+      "summary": "Done. PASS=31 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=31",
+      "failed_tests": []
+    },
+    "incremental": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 4.24,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756365.78
+    },
+    "full_refresh": {
+      "corrected_1_5d_order_total": 10.6,
+      "corrected_31d_order_total": 10.6,
+      "ontime_loaded": true,
+      "orders_rows": 59200,
+      "revenue": 756372.14
+    },
+    "difference_full_minus_incremental": {
+      "orders": 0,
+      "revenue": 6.36
+    }
+  }
+}

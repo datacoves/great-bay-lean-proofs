@@ -1,0 +1,852 @@
+
+$ [original] GB_DB=template.duckdb dbt seed (8.68s) success=True
+
+$ [original] GB_DB=template.duckdb dbt run --select +orders --exclude orders (0.78s) success=True
+
+$ [original] GB_DB=original_edge_empty_first_batch.duckdb dbt run --select orders (2.29s) success=True
+
+$ [original] GB_DB=original_edge_empty_first_batch.duckdb dbt run --select orders (0.68s) success=True
+
+$ [original] GB_DB=original_edge_empty_first_batch.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_edge_empty_first_batch.duckdb dbt run --select orders (0.6s) success=True
+
+$ [original] GB_DB=original_edge_lookback_boundary.duckdb dbt run --select orders (2.24s) success=True
+
+$ [original] GB_DB=original_edge_lookback_boundary.duckdb dbt run --select orders (0.7s) success=True
+
+$ [original] GB_DB=original_edge_lookback_boundary.duckdb dbt run --select orders (0.65s) success=True
+
+$ [original] GB_DB=original_edge_lookback_boundary.duckdb dbt run --select orders (0.66s) success=True
+
+$ [original] GB_DB=original_edge_corrections.duckdb dbt run --select orders (2.25s) success=True
+
+$ [original] GB_DB=original_edge_corrections.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_edge_corrections.duckdb dbt run --select orders (0.68s) success=True
+
+$ [original] GB_DB=original_edge_corrections.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2000.duckdb dbt run --select orders (2.48s) success=True
+
+$ [original] GB_DB=original_random_seed2000.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2000.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2000.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2001.duckdb dbt run --select orders (2.31s) success=True
+
+$ [original] GB_DB=original_random_seed2001.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2001.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2001.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2002.duckdb dbt run --select orders (2.36s) success=True
+
+$ [original] GB_DB=original_random_seed2002.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2002.duckdb dbt run --select orders (0.51s) success=True
+
+$ [original] GB_DB=original_random_seed2002.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2003.duckdb dbt run --select orders (2.44s) success=True
+
+$ [original] GB_DB=original_random_seed2003.duckdb dbt run --select orders (0.57s) success=True
+
+$ [original] GB_DB=original_random_seed2003.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2003.duckdb dbt run --select orders (0.49s) success=True
+
+$ [original] GB_DB=original_random_seed2004.duckdb dbt run --select orders (2.57s) success=True
+
+$ [original] GB_DB=original_random_seed2004.duckdb dbt run --select orders (0.67s) success=True
+
+$ [original] GB_DB=original_random_seed2004.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2004.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2005.duckdb dbt run --select orders (2.27s) success=True
+
+$ [original] GB_DB=original_random_seed2005.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2005.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2005.duckdb dbt run --select orders (0.56s) success=True
+
+$ [original] GB_DB=original_random_seed2006.duckdb dbt run --select orders (2.39s) success=True
+
+$ [original] GB_DB=original_random_seed2006.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2006.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2006.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2007.duckdb dbt run --select orders (2.17s) success=True
+
+$ [original] GB_DB=original_random_seed2007.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2007.duckdb dbt run --select orders (0.39s) success=True
+
+$ [original] GB_DB=original_random_seed2007.duckdb dbt run --select orders (0.53s) success=True
+
+$ [original] GB_DB=original_random_seed2008.duckdb dbt run --select orders (2.26s) success=True
+
+$ [original] GB_DB=original_random_seed2008.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2008.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2008.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2009.duckdb dbt run --select orders (2.22s) success=True
+
+$ [original] GB_DB=original_random_seed2009.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2009.duckdb dbt run --select orders (0.45s) success=True
+
+$ [original] GB_DB=original_random_seed2009.duckdb dbt run --select orders (0.54s) success=True
+
+$ [original] GB_DB=original_random_seed2010.duckdb dbt run --select orders (2.29s) success=True
+
+$ [original] GB_DB=original_random_seed2010.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2010.duckdb dbt run --select orders (0.62s) success=True
+
+$ [original] GB_DB=original_random_seed2010.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2011.duckdb dbt run --select orders (2.44s) success=True
+
+$ [original] GB_DB=original_random_seed2011.duckdb dbt run --select orders (0.52s) success=True
+
+$ [original] GB_DB=original_random_seed2011.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2011.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2012.duckdb dbt run --select orders (2.58s) success=True
+
+$ [original] GB_DB=original_random_seed2012.duckdb dbt run --select orders (0.45s) success=True
+
+$ [original] GB_DB=original_random_seed2012.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2012.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2013.duckdb dbt run --select orders (2.16s) success=True
+
+$ [original] GB_DB=original_random_seed2013.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2013.duckdb dbt run --select orders (0.67s) success=True
+
+$ [original] GB_DB=original_random_seed2013.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2014.duckdb dbt run --select orders (2.34s) success=True
+
+$ [original] GB_DB=original_random_seed2014.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2014.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2014.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2015.duckdb dbt run --select orders (2.17s) success=True
+
+$ [original] GB_DB=original_random_seed2015.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2015.duckdb dbt run --select orders (0.57s) success=True
+
+$ [original] GB_DB=original_random_seed2015.duckdb dbt run --select orders (0.48s) success=True
+
+$ [original] GB_DB=original_random_seed2016.duckdb dbt run --select orders (2.19s) success=True
+
+$ [original] GB_DB=original_random_seed2016.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2016.duckdb dbt run --select orders (0.66s) success=True
+
+$ [original] GB_DB=original_random_seed2016.duckdb dbt run --select orders (0.49s) success=True
+
+$ [original] GB_DB=original_random_seed2017.duckdb dbt run --select orders (2.28s) success=True
+
+$ [original] GB_DB=original_random_seed2017.duckdb dbt run --select orders (0.66s) success=True
+
+$ [original] GB_DB=original_random_seed2017.duckdb dbt run --select orders (0.52s) success=True
+
+$ [original] GB_DB=original_random_seed2017.duckdb dbt run --select orders (0.64s) success=True
+
+$ [original] GB_DB=original_random_seed2018.duckdb dbt run --select orders (2.49s) success=True
+
+$ [original] GB_DB=original_random_seed2018.duckdb dbt run --select orders (0.45s) success=True
+
+$ [original] GB_DB=original_random_seed2018.duckdb dbt run --select orders (0.58s) success=True
+
+$ [original] GB_DB=original_random_seed2018.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2019.duckdb dbt run --select orders (2.4s) success=True
+
+$ [original] GB_DB=original_random_seed2019.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2019.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2019.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2020.duckdb dbt run --select orders (2.49s) success=True
+
+$ [original] GB_DB=original_random_seed2020.duckdb dbt run --select orders (0.61s) success=True
+
+$ [original] GB_DB=original_random_seed2020.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2020.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2021.duckdb dbt run --select orders (2.29s) success=True
+
+$ [original] GB_DB=original_random_seed2021.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2021.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2021.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2022.duckdb dbt run --select orders (2.19s) success=True
+
+$ [original] GB_DB=original_random_seed2022.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2022.duckdb dbt run --select orders (0.39s) success=True
+
+$ [original] GB_DB=original_random_seed2022.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2023.duckdb dbt run --select orders (2.23s) success=True
+
+$ [original] GB_DB=original_random_seed2023.duckdb dbt run --select orders (0.55s) success=True
+
+$ [original] GB_DB=original_random_seed2023.duckdb dbt run --select orders (0.49s) success=True
+
+$ [original] GB_DB=original_random_seed2023.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2024.duckdb dbt run --select orders (2.19s) success=True
+
+$ [original] GB_DB=original_random_seed2024.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2024.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2024.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2025.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2025.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2025.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2025.duckdb dbt run --select orders (0.68s) success=True
+
+$ [original] GB_DB=original_random_seed2026.duckdb dbt run --select orders (2.49s) success=True
+
+$ [original] GB_DB=original_random_seed2026.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2026.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2026.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2027.duckdb dbt run --select orders (2.17s) success=True
+
+$ [original] GB_DB=original_random_seed2027.duckdb dbt run --select orders (0.54s) success=True
+
+$ [original] GB_DB=original_random_seed2027.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2027.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2028.duckdb dbt run --select orders (2.37s) success=True
+
+$ [original] GB_DB=original_random_seed2028.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2028.duckdb dbt run --select orders (0.55s) success=True
+
+$ [original] GB_DB=original_random_seed2028.duckdb dbt run --select orders (0.54s) success=True
+
+$ [original] GB_DB=original_random_seed2029.duckdb dbt run --select orders (2.22s) success=True
+
+$ [original] GB_DB=original_random_seed2029.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2029.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2029.duckdb dbt run --select orders (0.54s) success=True
+
+$ [original] GB_DB=original_random_seed2030.duckdb dbt run --select orders (2.25s) success=True
+
+$ [original] GB_DB=original_random_seed2030.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2030.duckdb dbt run --select orders (0.48s) success=True
+
+$ [original] GB_DB=original_random_seed2030.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2031.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2031.duckdb dbt run --select orders (0.47s) success=True
+
+$ [original] GB_DB=original_random_seed2031.duckdb dbt run --select orders (0.52s) success=True
+
+$ [original] GB_DB=original_random_seed2031.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2032.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2032.duckdb dbt run --select orders (0.61s) success=True
+
+$ [original] GB_DB=original_random_seed2032.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2032.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2033.duckdb dbt run --select orders (2.26s) success=True
+
+$ [original] GB_DB=original_random_seed2033.duckdb dbt run --select orders (0.67s) success=True
+
+$ [original] GB_DB=original_random_seed2033.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2033.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2034.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2034.duckdb dbt run --select orders (0.73s) success=True
+
+$ [original] GB_DB=original_random_seed2034.duckdb dbt run --select orders (0.45s) success=True
+
+$ [original] GB_DB=original_random_seed2034.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2035.duckdb dbt run --select orders (2.28s) success=True
+
+$ [original] GB_DB=original_random_seed2035.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2035.duckdb dbt run --select orders (0.55s) success=True
+
+$ [original] GB_DB=original_random_seed2035.duckdb dbt run --select orders (0.46s) success=True
+
+$ [original] GB_DB=original_random_seed2036.duckdb dbt run --select orders (2.23s) success=True
+
+$ [original] GB_DB=original_random_seed2036.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2036.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2036.duckdb dbt run --select orders (0.71s) success=True
+
+$ [original] GB_DB=original_random_seed2037.duckdb dbt run --select orders (2.2s) success=True
+
+$ [original] GB_DB=original_random_seed2037.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2037.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2037.duckdb dbt run --select orders (0.42s) success=True
+
+$ [original] GB_DB=original_random_seed2038.duckdb dbt run --select orders (2.28s) success=True
+
+$ [original] GB_DB=original_random_seed2038.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2038.duckdb dbt run --select orders (0.53s) success=True
+
+$ [original] GB_DB=original_random_seed2038.duckdb dbt run --select orders (0.5s) success=True
+
+$ [original] GB_DB=original_random_seed2039.duckdb dbt run --select orders (2.19s) success=True
+
+$ [original] GB_DB=original_random_seed2039.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2039.duckdb dbt run --select orders (0.43s) success=True
+
+$ [original] GB_DB=original_random_seed2039.duckdb dbt run --select orders (0.56s) success=True
+
+$ [original] GB_DB=original_random_seed2040.duckdb dbt run --select orders (2.22s) success=True
+
+$ [original] GB_DB=original_random_seed2040.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2040.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2040.duckdb dbt run --select orders (0.44s) success=True
+
+$ [original] GB_DB=original_random_seed2041.duckdb dbt run --select orders (2.22s) success=True
+
+$ [original] GB_DB=original_random_seed2041.duckdb dbt run --select orders (0.51s) success=True
+
+$ [original] GB_DB=original_random_seed2041.duckdb dbt run --select orders (0.4s) success=True
+
+$ [original] GB_DB=original_random_seed2041.duckdb dbt run --select orders (0.54s) success=True
+
+$ [original] GB_DB=original_random_seed2042.duckdb dbt run --select orders (2.2s) success=True
+
+$ [original] GB_DB=original_random_seed2042.duckdb dbt run --select orders (0.59s) success=True
+
+$ [original] GB_DB=original_random_seed2042.duckdb dbt run --select orders (0.41s) success=True
+
+$ [original] GB_DB=original_random_seed2042.duckdb dbt run --select orders (0.57s) success=True
+
+$ [original] GB_DB=original_random_seed2043.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2043.duckdb dbt run --select orders (3.52s) success=True
+
+$ [original] GB_DB=original_random_seed2043.duckdb dbt run --select orders (3.92s) success=True
+
+$ [original] GB_DB=original_random_seed2043.duckdb dbt run --select orders (3.77s) success=True
+
+$ [original] GB_DB=original_random_seed2044.duckdb dbt run --select orders (21.64s) success=True
+
+$ [original] GB_DB=original_random_seed2044.duckdb dbt run --select orders (3.19s) success=True
+
+$ [original] GB_DB=original_random_seed2044.duckdb dbt run --select orders (3.37s) success=True
+
+$ [original] GB_DB=original_random_seed2044.duckdb dbt run --select orders (3.52s) success=True
+
+$ [original] GB_DB=original_random_seed2045.duckdb dbt run --select orders (19.41s) success=True
+
+$ [original] GB_DB=original_random_seed2045.duckdb dbt run --select orders (3.6s) success=True
+
+$ [original] GB_DB=original_random_seed2045.duckdb dbt run --select orders (2.96s) success=True
+
+$ [original] GB_DB=original_random_seed2045.duckdb dbt run --select orders (3.25s) success=True
+
+$ [original] GB_DB=original_random_seed2046.duckdb dbt run --select orders (16.48s) success=True
+
+$ [original] GB_DB=original_random_seed2046.duckdb dbt run --select orders (2.85s) success=True
+
+$ [original] GB_DB=original_random_seed2046.duckdb dbt run --select orders (2.8s) success=True
+
+$ [original] GB_DB=original_random_seed2046.duckdb dbt run --select orders (3.25s) success=True
+
+$ [original] GB_DB=original_random_seed2047.duckdb dbt run --select orders (16.7s) success=True
+
+$ [original] GB_DB=original_random_seed2047.duckdb dbt run --select orders (2.37s) success=True
+
+$ [original] GB_DB=original_random_seed2047.duckdb dbt run --select orders (2.78s) success=True
+
+$ [original] GB_DB=original_random_seed2047.duckdb dbt run --select orders (2.86s) success=True
+
+$ [original] GB_DB=original_random_seed2048.duckdb dbt run --select orders (16.31s) success=True
+
+$ [original] GB_DB=original_random_seed2048.duckdb dbt run --select orders (2.95s) success=True
+
+$ [original] GB_DB=original_random_seed2048.duckdb dbt run --select orders (3.09s) success=True
+
+$ [original] GB_DB=original_random_seed2048.duckdb dbt run --select orders (2.88s) success=True
+
+$ [original] GB_DB=original_random_seed2049.duckdb dbt run --select orders (13.61s) success=True
+
+$ [original] GB_DB=original_random_seed2049.duckdb dbt run --select orders (2.18s) success=True
+
+$ [original] GB_DB=original_random_seed2049.duckdb dbt run --select orders (3.52s) success=True
+
+$ [original] GB_DB=original_random_seed2049.duckdb dbt run --select orders (4.08s) success=True
+
+$ [lookback] GB_DB=lookback_edge_empty_first_batch.duckdb dbt run --select orders (21.75s) success=True
+
+$ [lookback] GB_DB=lookback_edge_empty_first_batch.duckdb dbt run --select orders (3.55s) success=True
+
+$ [lookback] GB_DB=lookback_edge_empty_first_batch.duckdb dbt run --select orders (4.13s) success=True
+
+$ [lookback] GB_DB=lookback_edge_empty_first_batch.duckdb dbt run --select orders (3.75s) success=True
+
+$ [lookback] GB_DB=lookback_edge_lookback_boundary.duckdb dbt run --select orders (20.87s) success=True
+
+$ [lookback] GB_DB=lookback_edge_lookback_boundary.duckdb dbt run --select orders (3.68s) success=True
+
+$ [lookback] GB_DB=lookback_edge_lookback_boundary.duckdb dbt run --select orders (3.6s) success=True
+
+$ [lookback] GB_DB=lookback_edge_lookback_boundary.duckdb dbt run --select orders (4.15s) success=True
+
+$ [lookback] GB_DB=lookback_edge_corrections.duckdb dbt run --select orders (18.37s) success=True
+
+$ [lookback] GB_DB=lookback_edge_corrections.duckdb dbt run --select orders (3.41s) success=True
+
+$ [lookback] GB_DB=lookback_edge_corrections.duckdb dbt run --select orders (3.2s) success=True
+
+$ [lookback] GB_DB=lookback_edge_corrections.duckdb dbt run --select orders (2.72s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2000.duckdb dbt run --select orders (16.69s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2000.duckdb dbt run --select orders (3.54s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2000.duckdb dbt run --select orders (2.3s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2000.duckdb dbt run --select orders (2.86s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2001.duckdb dbt run --select orders (13.67s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2001.duckdb dbt run --select orders (3.31s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2001.duckdb dbt run --select orders (2.96s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2001.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2002.duckdb dbt run --select orders (14.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2002.duckdb dbt run --select orders (2.61s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2002.duckdb dbt run --select orders (2.56s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2002.duckdb dbt run --select orders (3.44s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2003.duckdb dbt run --select orders (13.21s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2003.duckdb dbt run --select orders (3.69s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2003.duckdb dbt run --select orders (4.05s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2003.duckdb dbt run --select orders (4.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2004.duckdb dbt run --select orders (21.2s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2004.duckdb dbt run --select orders (4.33s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2004.duckdb dbt run --select orders (4.01s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2004.duckdb dbt run --select orders (4.23s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2005.duckdb dbt run --select orders (21.49s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2005.duckdb dbt run --select orders (4.08s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2005.duckdb dbt run --select orders (3.03s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2005.duckdb dbt run --select orders (3.28s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2006.duckdb dbt run --select orders (18.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2006.duckdb dbt run --select orders (3.44s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2006.duckdb dbt run --select orders (3.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2006.duckdb dbt run --select orders (3.12s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2007.duckdb dbt run --select orders (16.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2007.duckdb dbt run --select orders (2.46s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2007.duckdb dbt run --select orders (3.03s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2007.duckdb dbt run --select orders (2.4s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2008.duckdb dbt run --select orders (15.58s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2008.duckdb dbt run --select orders (2.47s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2008.duckdb dbt run --select orders (3.03s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2008.duckdb dbt run --select orders (2.88s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2009.duckdb dbt run --select orders (11.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2009.duckdb dbt run --select orders (2.41s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2009.duckdb dbt run --select orders (2.6s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2009.duckdb dbt run --select orders (2.55s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2010.duckdb dbt run --select orders (16.23s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2010.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2010.duckdb dbt run --select orders (4.24s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2010.duckdb dbt run --select orders (3.82s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2011.duckdb dbt run --select orders (20.32s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2011.duckdb dbt run --select orders (3.92s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2011.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2011.duckdb dbt run --select orders (2.75s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2012.duckdb dbt run --select orders (19.68s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2012.duckdb dbt run --select orders (3.17s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2012.duckdb dbt run --select orders (4.21s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2012.duckdb dbt run --select orders (3.6s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2013.duckdb dbt run --select orders (17.48s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2013.duckdb dbt run --select orders (3.19s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2013.duckdb dbt run --select orders (3.1s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2013.duckdb dbt run --select orders (2.56s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2014.duckdb dbt run --select orders (15.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2014.duckdb dbt run --select orders (3.11s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2014.duckdb dbt run --select orders (2.47s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2014.duckdb dbt run --select orders (2.6s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2015.duckdb dbt run --select orders (14.68s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2015.duckdb dbt run --select orders (3.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2015.duckdb dbt run --select orders (3.21s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2015.duckdb dbt run --select orders (3.44s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2016.duckdb dbt run --select orders (14.19s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2016.duckdb dbt run --select orders (2.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2016.duckdb dbt run --select orders (2.66s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2016.duckdb dbt run --select orders (2.64s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2017.duckdb dbt run --select orders (18.13s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2017.duckdb dbt run --select orders (3.52s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2017.duckdb dbt run --select orders (4.05s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2017.duckdb dbt run --select orders (4.07s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2018.duckdb dbt run --select orders (21.04s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2018.duckdb dbt run --select orders (3.83s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2018.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2018.duckdb dbt run --select orders (3.75s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2019.duckdb dbt run --select orders (20.73s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2019.duckdb dbt run --select orders (3.42s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2019.duckdb dbt run --select orders (3.88s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2019.duckdb dbt run --select orders (3.51s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2020.duckdb dbt run --select orders (17.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2020.duckdb dbt run --select orders (3.43s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2020.duckdb dbt run --select orders (2.01s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2020.duckdb dbt run --select orders (3.14s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2021.duckdb dbt run --select orders (16.25s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2021.duckdb dbt run --select orders (3.22s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2021.duckdb dbt run --select orders (2.75s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2021.duckdb dbt run --select orders (2.47s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2022.duckdb dbt run --select orders (14.71s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2022.duckdb dbt run --select orders (2.93s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2022.duckdb dbt run --select orders (3.54s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2022.duckdb dbt run --select orders (2.24s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2023.duckdb dbt run --select orders (14.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2023.duckdb dbt run --select orders (2.79s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2023.duckdb dbt run --select orders (2.38s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2023.duckdb dbt run --select orders (2.15s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2024.duckdb dbt run --select orders (19.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2024.duckdb dbt run --select orders (4.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2024.duckdb dbt run --select orders (4.15s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2024.duckdb dbt run --select orders (3.83s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2025.duckdb dbt run --select orders (20.4s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2025.duckdb dbt run --select orders (3.96s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2025.duckdb dbt run --select orders (4.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2025.duckdb dbt run --select orders (4.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2026.duckdb dbt run --select orders (19.54s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2026.duckdb dbt run --select orders (2.54s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2026.duckdb dbt run --select orders (3.5s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2026.duckdb dbt run --select orders (2.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2027.duckdb dbt run --select orders (16.96s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2027.duckdb dbt run --select orders (2.88s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2027.duckdb dbt run --select orders (3.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2027.duckdb dbt run --select orders (3.28s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2028.duckdb dbt run --select orders (15.28s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2028.duckdb dbt run --select orders (2.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2028.duckdb dbt run --select orders (3.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2028.duckdb dbt run --select orders (2.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2029.duckdb dbt run --select orders (15.23s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2029.duckdb dbt run --select orders (3.12s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2029.duckdb dbt run --select orders (2.52s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2029.duckdb dbt run --select orders (2.24s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2030.duckdb dbt run --select orders (13.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2030.duckdb dbt run --select orders (2.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2030.duckdb dbt run --select orders (2.81s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2030.duckdb dbt run --select orders (2.4s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2031.duckdb dbt run --select orders (20.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2031.duckdb dbt run --select orders (4.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2031.duckdb dbt run --select orders (3.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2031.duckdb dbt run --select orders (4.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2032.duckdb dbt run --select orders (20.56s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2032.duckdb dbt run --select orders (4.08s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2032.duckdb dbt run --select orders (3.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2032.duckdb dbt run --select orders (3.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2033.duckdb dbt run --select orders (19.68s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2033.duckdb dbt run --select orders (3.19s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2033.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2033.duckdb dbt run --select orders (2.88s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2034.duckdb dbt run --select orders (18.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2034.duckdb dbt run --select orders (2.99s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2034.duckdb dbt run --select orders (2.81s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2034.duckdb dbt run --select orders (2.82s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2035.duckdb dbt run --select orders (15.29s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2035.duckdb dbt run --select orders (2.8s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2035.duckdb dbt run --select orders (2.79s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2035.duckdb dbt run --select orders (2.73s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2036.duckdb dbt run --select orders (14.71s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2036.duckdb dbt run --select orders (3.36s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2036.duckdb dbt run --select orders (3.03s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2036.duckdb dbt run --select orders (2.4s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2037.duckdb dbt run --select orders (13.97s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2037.duckdb dbt run --select orders (3.43s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2037.duckdb dbt run --select orders (3.99s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2037.duckdb dbt run --select orders (4.16s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2038.duckdb dbt run --select orders (21.53s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2038.duckdb dbt run --select orders (4.32s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2038.duckdb dbt run --select orders (4.08s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2038.duckdb dbt run --select orders (3.91s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2039.duckdb dbt run --select orders (21.43s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2039.duckdb dbt run --select orders (3.59s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2039.duckdb dbt run --select orders (4.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2039.duckdb dbt run --select orders (2.77s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2040.duckdb dbt run --select orders (17.76s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2040.duckdb dbt run --select orders (2.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2040.duckdb dbt run --select orders (3.08s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2040.duckdb dbt run --select orders (3.44s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2041.duckdb dbt run --select orders (17.37s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2041.duckdb dbt run --select orders (2.17s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2041.duckdb dbt run --select orders (2.64s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2041.duckdb dbt run --select orders (2.46s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2042.duckdb dbt run --select orders (16.39s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2042.duckdb dbt run --select orders (3.28s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2042.duckdb dbt run --select orders (2.55s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2042.duckdb dbt run --select orders (2.86s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2043.duckdb dbt run --select orders (13.99s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2043.duckdb dbt run --select orders (2.53s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2043.duckdb dbt run --select orders (3.41s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2043.duckdb dbt run --select orders (3.34s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2044.duckdb dbt run --select orders (19.84s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2044.duckdb dbt run --select orders (3.83s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2044.duckdb dbt run --select orders (4.58s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2044.duckdb dbt run --select orders (4.0s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2045.duckdb dbt run --select orders (21.56s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2045.duckdb dbt run --select orders (3.92s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2045.duckdb dbt run --select orders (3.96s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2045.duckdb dbt run --select orders (3.96s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2046.duckdb dbt run --select orders (20.24s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2046.duckdb dbt run --select orders (3.12s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2046.duckdb dbt run --select orders (2.73s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2046.duckdb dbt run --select orders (4.07s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2047.duckdb dbt run --select orders (18.08s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2047.duckdb dbt run --select orders (3.33s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2047.duckdb dbt run --select orders (3.03s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2047.duckdb dbt run --select orders (3.13s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2048.duckdb dbt run --select orders (15.19s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2048.duckdb dbt run --select orders (3.04s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2048.duckdb dbt run --select orders (3.37s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2048.duckdb dbt run --select orders (2.43s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2049.duckdb dbt run --select orders (14.63s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2049.duckdb dbt run --select orders (2.53s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2049.duckdb dbt run --select orders (3.4s) success=True
+
+$ [lookback] GB_DB=lookback_random_seed2049.duckdb dbt run --select orders (2.98s) success=True

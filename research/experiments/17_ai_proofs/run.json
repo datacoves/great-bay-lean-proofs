@@ -1,0 +1,7 @@
+{
+  "runs": 5,
+  "model": "claude-sonnet-5-5",
+  "tasks": ["t1_refunds", "t2_late_items", "t3_prices", "c1_view", "c2_rename"],
+  "proof_tasks": ["t1_refunds", "t2_late_items", "t3_prices"],
+  "claims": ["fixed", "own"]
+}

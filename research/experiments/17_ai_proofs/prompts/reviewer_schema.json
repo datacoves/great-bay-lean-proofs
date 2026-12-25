@@ -1,0 +1,1 @@
+{"type":"object","properties":{"proof_needed":{"type":"boolean"},"reason":{"type":"string"}},"required":["proof_needed","reason"]}
