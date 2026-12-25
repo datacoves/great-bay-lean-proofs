@@ -1,0 +1,1 @@
+192 runs; 98 where the incremental table differs from a full refresh; 43 of 48 histories have at least one such run

@@ -1,0 +1,6 @@
+# Research branch: DuckDB only, pinned for reproducibility.
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+dbt-adapters==1.25.0
+dbt-common==1.39.0

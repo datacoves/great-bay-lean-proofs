@@ -1,0 +1,11 @@
+{
+  "title": "Add daily food and drink sales mart",
+  "description": "Finance wants daily food and drink sales by location, and the share of sales that is food, for a new dashboard.",
+  "files": [
+    {
+      "path": "transform/models/L3_coves/fct_daily_food_drink_sales.sql",
+      "new_file": true,
+      "stem": "transform__models__L3_coves__fct_daily_food_drink_sales.sql"
+    }
+  ]
+}

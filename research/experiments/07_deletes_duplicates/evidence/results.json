@@ -1,0 +1,3052 @@
+{
+ "filter": "original (no lookback)",
+ "trials": 20,
+ "seeds": [
+  2000,
+  2019
+ ],
+ "delete_rate": 0.2,
+ "duplicate_rate": 0.15,
+ "scenarios": {
+  "deletes": {
+   "edge_delete_old": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 636,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 636,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 28.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "edge_delete_newest": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 1,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 636,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 0,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 39.1,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2000": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": true,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 0,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 34.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     }
+    ]
+   },
+   "random_seed2001": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 1272,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 1272,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 31.8,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2002": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 2,
+    "deleted_orders_kept_cents": 2544,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 2544,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2003": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 1272,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 742,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.1,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2004": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 2,
+    "deleted_orders_kept_cents": 2120,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -6466,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 35.8,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2005": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -1060,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 39.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2006": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 1,
+    "deleted_orders_kept_at_end": 2,
+    "deleted_orders_kept_cents": 7208,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 5936,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 29.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2007": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -4452,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 27.9,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2008": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 2,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 2014,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -954,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.1,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2009": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 8,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -15900,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 24.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2010": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 1,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 1060,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -424,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 38.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2011": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 11,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -21730,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 37.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2012": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -530,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 31.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2013": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 2,
+    "deleted_orders_kept_cents": 3816,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 3286,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 28.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2014": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 8,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -17702,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2015": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 2,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -5724,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 28.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2016": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 1908,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 1908,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 38.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2017": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 1272,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 1272,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 33.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2018": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 2,
+    "deleted_orders_kept_cents": 4452,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 3922,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 32.6,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2019": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 1,
+    "deleted_orders_kept_cents": 636,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -4134,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   }
+  },
+  "duplicates": {
+   "edge_dup_same_load": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": true,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": 0,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "fail",
+     "unique_inlet_orders_order_id": "fail"
+    },
+    "dbt_seconds": 26.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     }
+    ]
+   },
+   "edge_dup_later": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -636,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 35.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2000": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": true,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": 0,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 35.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 13,
+      "dbt_rows": 13,
+      "lean_rows": 13,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     }
+    ]
+   },
+   "random_seed2001": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": -1272,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 30.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 14,
+      "dbt_rows": 13,
+      "lean_rows": 13,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2002": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -1908,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 30.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 13,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2003": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": -530,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 26.3,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2004": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -10706,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 23.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 14,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2005": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 1,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": -4664,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 35.3,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 14,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2006": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 1,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 2,
+    "revenue_target_minus_source_cents": -1272,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 33.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 14,
+      "dbt_rows": 13,
+      "lean_rows": 13,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2007": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -4452,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 33.3,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2008": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 2,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 2,
+    "revenue_target_minus_source_cents": -2968,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 28.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "dbt_rows": 1,
+      "lean_rows": 1,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 13,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2009": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 10,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -29256,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 23.3,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2010": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 2,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -4240,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 24.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2011": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 12,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -28090,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 32.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 13,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2012": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -530,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_orders_to_source": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 36.2,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2013": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 2,
+    "duplicate_rows_target": 1,
+    "revenue_target_minus_source_cents": -1696,
+    "tests": {
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "fail"
+    },
+    "dbt_seconds": 31.4,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 10,
+      "lean_rows": 10,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 13,
+      "dbt_rows": 12,
+      "lean_rows": 12,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2014": {
+    "agree": true,
+    "first_run_empty": true,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 12,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 3,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -30634,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 31.8,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 14,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 15,
+      "dbt_rows": 0,
+      "lean_rows": 0,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2015": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -6996,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "reconcile_orders_to_source": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 26.4,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2016": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -2968,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 24.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "dbt_rows": 7,
+      "lean_rows": 7,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2017": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": true,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": 0,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_orders_order_id": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "reconcile_orders_to_source": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 37.0,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "dbt_rows": 4,
+      "lean_rows": 4,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     }
+    ]
+   },
+   "random_seed2018": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 0,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 1,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -3604,
+    "tests": {
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "reconcile_order_amounts_to_source": "fail",
+     "reconcile_orders_to_source": "pass",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "fail",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 36.7,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 6,
+      "lean_rows": 6,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "dbt_rows": 9,
+      "lean_rows": 9,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "dbt_rows": 11,
+      "lean_rows": 11,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   },
+   "random_seed2019": {
+    "agree": true,
+    "first_run_empty": false,
+    "incremental_equals_full_refresh_at_end": false,
+    "orders_missing_at_end": 3,
+    "deleted_orders_kept_at_end": 0,
+    "deleted_orders_kept_cents": 0,
+    "duplicate_rows_source": 0,
+    "duplicate_rows_target": 0,
+    "revenue_target_minus_source_cents": -4770,
+    "tests": {
+     "not_null_inlet_orders_order_id": "pass",
+     "not_null_orders_order_id": "pass",
+     "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal": "pass",
+     "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items": "pass",
+     "reconcile_orders_to_source": "fail",
+     "reconcile_order_amounts_to_source": "fail",
+     "relationships_orders_customer_id__customer_id__ref_inlet_customers_": "pass",
+     "unique_inlet_orders_order_id": "pass",
+     "unique_orders_order_id": "pass"
+    },
+    "dbt_seconds": 30.5,
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "dbt_rows": 2,
+      "lean_rows": 2,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": true
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "dbt_rows": 3,
+      "lean_rows": 3,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "dbt_rows": 5,
+      "lean_rows": 5,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "dbt_rows": 8,
+      "lean_rows": 8,
+      "agree": true,
+      "dbt_only": [],
+      "lean_only": [],
+      "equals_full_refresh": false
+     }
+    ]
+   }
+  }
+ }
+}

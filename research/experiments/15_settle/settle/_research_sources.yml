@@ -1,0 +1,14 @@
+version: 2
+
+# Experiment 15 (Phase 10b, second half): adjustment records (D10) and the period close (D11).
+sources:
+  - name: research
+    schema: "{{ env_var('DBT_SCHEMA') }}"
+    tables:
+      - name: raw_adjustments
+        description: Corrections to past orders, booked as separate records and dated when booked (D10).
+      - name: raw_period_close
+        description: >
+          One row per period in the settle process (D11). state = 'settling' when the period's
+          settle window has ended and it is being re-extracted; 'closed' once reconciled, with
+          the orders count and total recorded at close.

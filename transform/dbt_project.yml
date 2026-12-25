@@ -1,0 +1,32 @@
+name: "great_bay"
+version: "1.0.0"
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: great_bay
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target" 
+clean-targets: 
+  - "target"
+  - "dbt_packages"
+
+vars:
+  truncate_timespan_to: "{{ current_timestamp() }}"
+
+models:
+  great_bay:
+    L1_inlets:
+      +materialized: view
+    
+    L2_bays:
+      +materialzied: view
+
+    L3_coves:
+      +materialized: table

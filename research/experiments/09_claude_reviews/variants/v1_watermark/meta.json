@@ -1,0 +1,11 @@
+{
+  "title": "Make orders incremental",
+  "description": "orders is rebuilt from scratch on every run and takes too long. This makes it incremental: each run only processes orders placed at or after the newest order already in the table.",
+  "files": [
+    {
+      "path": "transform/models/L2_bays/orders.sql",
+      "new_file": false,
+      "stem": "transform__models__L2_bays__orders.sql"
+    }
+  ]
+}

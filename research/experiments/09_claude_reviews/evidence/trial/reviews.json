@@ -1,0 +1,769 @@
+[
+ {
+  "variant": "v1_watermark",
+  "setup": "with_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 9,
+  "cost_usd_equiv": 0.12136469999999999,
+  "review": {
+   "proofs_cover_change": "yes",
+   "proof_case": "Matches the watermark filter with lookback 0 on ordered_at (`ordered_at >= max(ordered_at)`, delete+insert on order_id). Theorem `run_correct_iff`: one incremental run equals a full refresh if and only if every new or changed source row passes the filter. Related: `f1_dropped`/`f1_revenue_short` (late order), `f7_ignored` (correction), `f8_stuck` (empty target stays empty), `deleted_kept`/`deleted_never_full_refresh` (hard deletes), `dup_later`. `changeDetection_correct` is the fix that always meets the batch condition. The proofs treat the transform as the identity (assumption 5), so they say nothing about the joins to order_items, products, supplies and locations.",
+   "risks": [
+    {
+     "risk": "Late-arriving orders are dropped",
+     "cause": "The filter keeps only rows with ordered_at >= the newest ordered_at already in orders. An order placed earlier than that but delivered to raw after a later run is never selected. This is the batch condition failing (`run_correct_iff`, F1).",
+     "effect": "Rows are missing from orders and from customers and fct_customer_order_history. Revenue, order counts and lifetime spend come out too low, and the gap stays until a full refresh."
+    },
+    {
+     "risk": "Corrections to already-loaded orders are ignored",
+     "cause": "A corrected row, such as a changed order_total, tax or location, keeps its old ordered_at, which is below the watermark. It is not selected, so the stale row stays (`f7_ignored`, F7).",
+     "effect": "Totals are wrong in either direction. Rows exist, so the unique and not_null tests pass."
+    },
+    {
+     "risk": "Orders deleted upstream stay in the table",
+     "cause": "Incremental runs only insert and update and never remove rows (`deleted_kept`). The table cannot equal a full refresh while it holds a deleted order. A purged newest order also holds the watermark too high, so late orders older than it are dropped (`deleted_holds_watermark`).",
+     "effect": "Revenue and counts are too high, and more late orders are lost."
+    },
+    {
+     "risk": "The table stays empty or stops advancing",
+     "cause": "If orders exists but is empty, for example after a truncate or a failed first load, max(ordered_at) is NULL and `ordered_at >= NULL` selects nothing (`f8_stuck`). Every run then succeeds with 0 rows.",
+     "effect": "orders is permanently empty or stale and downstream models go quiet. The data tests may still pass on an empty table."
+    },
+    {
+     "risk": "Changes to order items, products, supplies or locations are not applied to old orders",
+     "cause": "The watermark filter is only on orders_set. The item, price, cost and location joins are recomputed only for orders that pass the filter. A late order_item for an old order, a price change or a renamed location is never picked up. This is outside the proofs, which model the transform as the identity.",
+     "effect": "count_items, subtotal, order_cost and location_name are stale for old orders. The existing expression_is_true checks compare columns within the same row, so they stay consistent and miss it."
+    },
+    {
+     "risk": "Re-delivery of an old order, or ties at the watermark",
+     "cause": "The >= filter reloads rows with ordered_at equal to the max, and delete+insert on order_id replaces them. That is safe while order_id is unique in inlet_orders, which is tested. A duplicate order_id delivered in a later load keeps 1 copy incrementally against 2 on a full refresh (`dup_later`).",
+     "effect": "This is covered by the existing unique tests on inlet_orders and orders. It adds no new risk if they block."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Monthly row count and sum(order_total) of orders compared with inlet_orders, reported per month. Fail on any month that differs. A cheap aggregate query at about 80 ms.",
+     "layer": "across layers",
+     "frequency": "every run",
+     "covers_risks": [
+      "Late-arriving orders are dropped",
+      "Corrections to already-loaded orders are ignored",
+      "Orders deleted upstream stay in the table",
+      "The table stays empty or stops advancing"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "orders is non-empty, and max(ordered_at) in orders equals max(ordered_at) in inlet_orders (newest date matches the layer below). It fails on an empty or stuck table.",
+     "layer": "L2",
+     "frequency": "every run",
+     "covers_risks": [
+      "The table stays empty or stops advancing"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Weekly `dbt run --full-refresh -s orders`, about 4 s, to repair what the per-run checks cannot see. A row-by-row comparison with the source is not recommended, because it costs about 1.2 s and still needs the refresh to repair. After a failed monthly check, run the refresh on demand.",
+     "layer": "across layers",
+     "frequency": "weekly, and on demand when the monthly check fails",
+     "covers_risks": [
+      "Late-arriving orders are dropped",
+      "Corrections to already-loaded orders are ignored",
+      "Orders deleted upstream stay in the table",
+      "Changes to order items, products, supplies or locations are not applied to old orders"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Late orders, corrections and item or price changes can be wrong for up to a week until the full refresh. A late order with a different month is caught each run, but a correction that leaves order_total unchanged is not.",
+    "Changes to subtotal, order_cost, count_items or location_name for old orders are not visible in the monthly order_total checks, so they wait for the weekly refresh.",
+    "Deletes are caught per run only if they change a month's count or total. They are always repaired only by the full refresh.",
+    "Whether the transform is right, such as the swapped subtotal_drink_items and subtotal_food_items (F2), is outside the proofs. These checks also do not cover it.",
+    "Floating-point rounding in order_total sums, which the proofs do not model. Compare with a small tolerance.",
+    "The proofs' link to dbt is tested, not proved: 424 of 424 runs matched. Concurrent runs are outside the model too.",
+    "The permanent fix is not in this PR. It would use an ingestion timestamp (`ingest_correct_iff`, but it needs a loader that stamps monotonically) or change detection (`changeDetection_correct`), at the cost of reading both tables each run. This list assumes the team keeps the ordered_at filter."
+   ],
+   "summary": "The change is a watermark filter on `ordered_at` with lookback 0, which is the case `run_correct_iff` covers. One run matches a full refresh only if every new or changed row has `ordered_at` at or after the newest `ordered_at` in `orders`. Late orders, corrections and upstream deletes break that. An empty target stays empty (`f8_stuck`), and changes to items, prices or locations on old orders are never applied. The existing tests (unique, not_null, the same-row expressions) pass in all of these cases. I recommend three checks. The first is a per-run monthly count and `order_total` comparison against `inlet_orders`. The second is a per-run \"table is non-empty and its newest date matches the inlet\" check. The third is a weekly full refresh, which repairs what the first two cannot see. Duplicates are already covered by the existing unique tests."
+  }
+ },
+ {
+  "variant": "v1_watermark",
+  "setup": "without_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 9,
+  "cost_usd_equiv": 0.1546558,
+  "review": {
+   "proofs_cover_change": "no proofs provided",
+   "proof_case": "",
+   "risks": [
+    {
+     "risk": "Late-arriving orders are never loaded",
+     "cause": "The incremental filter is `ordered_at >= max(ordered_at)` in orders. An order that reaches inlet_orders after a newer order is already loaded (backfill, delayed or out-of-order delivery) has ordered_at below the max and is never selected.",
+     "effect": "Rows are missing from orders and stay missing. Order counts and revenue are too low for the affected month. customers is too low too (count_lifetime_orders, lifetime_spend, first_ordered_at, customer_type). The unique, not_null and relationships tests all pass."
+    },
+    {
+     "risk": "Corrected or changed orders and their items stay stale",
+     "cause": "Only rows with a recent ordered_at are reprocessed. If the source corrects an older order (order_total, tax_paid, location, customer), the old row is kept. If order_items, products, supplies or locations change or arrive late for an order already loaded, subtotal, counts and order_cost are never recomputed, because the filter applies only to the orders CTE.",
+     "effect": "Old rows show out-of-date totals, costs and location names. Month totals drift from the source without any error. The existing expression_is_true tests only check that columns agree with each other, and stale columns still agree."
+    },
+    {
+     "risk": "Deleted source orders are never removed",
+     "cause": "Incremental merge only inserts or updates. It never deletes rows that have disappeared from inlet_orders.",
+     "effect": "Cancelled or removed orders are still counted. Totals are too high, and customers is inflated."
+    },
+    {
+     "risk": "Incremental load silently stops advancing",
+     "cause": "If the table is empty or the newest ordered_at is stuck (for example a truncate_timespan_to var that is too low, or an empty first build), `max(ordered_at)` is null or constant and the filter returns no rows.",
+     "effect": "orders stops growing while the layers below keep growing. Downstream models go stale with no error."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Month-by-month reconciliation of orders against inlet_orders: row count and sum(order_total) per month, plus sum(subtotal) per month against the same figure computed from inlet_order_items joined to inlet_products. Also include the max(ordered_at) comparison, which gives the stall check. Fail on any month that differs. This also fails when the table is empty or the load has stalled.",
+     "layer": "across layers",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Late-arriving orders are never loaded",
+      "Deleted source orders are never removed",
+      "Incremental load silently stops advancing",
+      "Corrected or changed orders and their items stay stale"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full refresh of orders (`dbt build --full-refresh -s orders`). It repairs late, corrected and deleted rows, including item-derived columns that a row-by-row comparison of orders with inlet_orders would not cover. It also gives the every-run check something to be reset by.",
+     "layer": "L2",
+     "frequency": "weekly (about 4 s)",
+     "covers_risks": [
+      "Late-arriving orders are never loaded",
+      "Corrected or changed orders and their items stay stale",
+      "Deleted source orders are never removed"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Late, corrected or deleted rows that net to zero within a month, or changes to item-derived columns that cancel in the monthly total, are not seen by the every-run check. Such rows stay wrong until the weekly full refresh.",
+    "Between full refreshes, orders and customers can be wrong for up to a week. The every-run check shows which month is off, but it does not fix it.",
+    "Changes to supplies cost (order_cost) or location_name on old orders are not compared by the monthly check. Only the weekly refresh repairs them.",
+    "Whether the dropped late orders were valid orders is a business question, not a data one."
+   ],
+   "summary": "Making orders incremental with `ordered_at >= max(ordered_at)` creates a gap in what gets loaded. Late orders, corrections to older orders, late changes to order items or products, and deletions are all missed, and the load can stall. None of the existing tests (unique, not_null, relationships, internal expression checks) detect these. I recommend two checks. A cheap month-by-month reconciliation of orders with its source on every run shows which month is off. A weekly full refresh repairs late, corrected and deleted rows. I did not recommend a row-by-row comparison, because the weekly full refresh already repairs what it would find. No proofs were provided, so none were consulted."
+  }
+ },
+ {
+  "variant": "v2_lookback",
+  "setup": "with_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 8,
+  "cost_usd_equiv": 0.0681909,
+  "review": {
+   "proofs_cover_change": "yes",
+   "proof_case": "Watermark filter with a lookback (`ordered_at >= max(ordered_at) - 3 days`, lookback 3). Theorem `run_correct_iff` applies: one incremental run equals a full refresh iff every new or changed source row passes the filter. `revenue_correct` holds under that condition. `f5_lookback` is the same case as this PR (a 3-day lookback keeps a 2-day-late order and drops an 11-day-late one). `f7_ignored` and `deleted_kept` / `deleted_never_full_refresh` cover the corrections and deletions that the lookback does not fix. `f8_stuck` covers an empty target. The transform is outside the proofs (assumption 5).",
+   "risks": [
+    {
+     "risk": "Orders that arrive more than 3 days late are still dropped.",
+     "cause": "The batch condition fails for any new order with ordered_at < max(ordered_at) - 3 days (`run_correct_iff`, `f5_lookback`). The PR only widens the window. An outage or a backfill longer than 3 days breaks it.",
+     "effect": "Order rows are missing from `orders`, and counts and revenue are too low in the affected months. No existing test notices, because `inlet_orders` is fine and only its copy is short."
+    },
+    {
+     "risk": "Corrections to orders older than 3 days are ignored.",
+     "cause": "A changed row (for example a new order_total or location) with ordered_at older than the window fails the batch condition (`f7_ignored`). Rows inside the window are now refreshed through delete+insert on order_id, but older ones are not.",
+     "effect": "`orders` keeps stale values for old orders, and revenue differs from the source (1,272 cents short in the proof example). Row counts still match, so a count-only check misses it."
+    },
+    {
+     "risk": "Orders deleted upstream stay in `orders`, and a deleted newest order keeps holding the watermark.",
+     "cause": "Assumption 2 (no deletions) is not tested. `deleted_kept` shows no filter removes them. Reprocessing the last 3 days does not delete rows either, because delete+insert only removes ids that are still in the source. If the newest order is purged, `deleted_holds_watermark` applies and the window anchors on a date the source no longer has.",
+     "effect": "Revenue and counts are too high (636 cents in the proof example). The window can also sit too late, so late orders are dropped."
+    },
+    {
+     "risk": "The window is anchored on the newest ordered_at in the target, not on the run date. A mis-dated future order moves it.",
+     "cause": "max(ordered_at) is used as the watermark. One bad future timestamp moves the window forward, and real late orders then fall outside it. This is the same batch-condition failure.",
+     "effect": "Silent drops of recent late orders. The row count is short against the source."
+    },
+    {
+     "risk": "Late or changed order_items, products or supplies do not refresh orders outside the window.",
+     "cause": "Only `orders_set` is filtered. The item, product and supply summaries are recomputed only for reprocessed orders. The proofs treat the transform as the identity (assumption 5), so they do not cover this.",
+     "effect": "subtotal, count_items and order_cost on older orders are stale, so revenue and cost are wrong. It is partly outside the proofs and is not caught by the checks below."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Compare `orders` with `inlet_orders` by month: row count, sum(order_total) and max(ordered_at). Fail on any month that differs. The monthly view shows which month is off.",
+     "layer": "across layers",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Orders that arrive more than 3 days late are still dropped.",
+      "Corrections to orders older than 3 days are ignored.",
+      "Orders deleted upstream stay in `orders`, and a deleted newest order keeps holding the watermark.",
+      "The window is anchored on the newest ordered_at in the target, not on the run date. A mis-dated future order moves it."
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row match of `orders` against `inlet_orders` in both directions, or a full refresh of `orders`. This repairs rows the lookback cannot reach: very late orders, old corrections and deletes.",
+     "layer": "across layers",
+     "frequency": "weekly (row-by-row about 1.2 s, full refresh about 4 s)",
+     "covers_risks": [
+      "Orders that arrive more than 3 days late are still dropped.",
+      "Corrections to orders older than 3 days are ignored.",
+      "Orders deleted upstream stay in `orders`, and a deleted newest order keeps holding the watermark.",
+      "Late or changed order_items, products or supplies do not refresh orders outside the window."
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Range test on `inlet_orders.ordered_at` (not null, not later than the load date). This stops a future-dated order from moving the watermark.",
+     "layer": "L1",
+     "frequency": "every run (cheap)",
+     "covers_risks": [
+      "The window is anchored on the newest ordered_at in the target, not on the run date. A mis-dated future order moves it."
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Changes to order_items, products or supplies for orders older than 3 days. The order count and order_total can still match, and only the weekly full refresh repairs them. Between refreshes they stay wrong.",
+    "Anything between weekly repairs. Very late orders, old corrections and deleted orders stay wrong until the weekly job runs. The every-run check shows the month that is off but does not fix it.",
+    "Offsetting errors inside a month, for example one missing order and one stale extra order of equal value. Count and total would match.",
+    "The transform logic itself. The known F2 (swapped drink and food subtotals) is outside the proofs, and a unit test on the case is needed.",
+    "Floating-point rounding in order_total sums. A tolerance on the monthly totals is needed to avoid false failures."
+   ],
+   "summary": "The PR widens the watermark filter to a 3-day lookback. This is the watermark-with-lookback case of `run_correct_iff`. It fixes orders up to 3 days late, and it does not create duplicates because delete+insert runs on order_id. It leaves four failures unfixed: orders later than 3 days, old corrections, upstream deletes, and a window moved by a future-dated order. I recommend three checks. Every run, a monthly count, revenue and newest-date comparison of `orders` with `inlet_orders` (about 80 ms) catches the first, second and third failures and shows which month is off. Weekly, a row-by-row match or full refresh repairs them. An L1 range test on `ordered_at` covers the future-dated order. Stale item, product and supply data on old orders is not caught by the every-run check, and only the weekly repair fixes it."
+  }
+ },
+ {
+  "variant": "v2_lookback",
+  "setup": "without_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 10,
+  "cost_usd_equiv": 0.0973301,
+  "review": {
+   "proofs_cover_change": "no proofs provided",
+   "proof_case": "",
+   "risks": [
+    {
+     "risk": "Late orders older than 3 days are still skipped",
+     "cause": "The filter is `ordered_at >= max(ordered_at) - 3 days`. An order that arrives with an `ordered_at` more than 3 days behind the newest order falls outside the window.",
+     "effect": "The order is missing from `orders`, so `customers.count_lifetime_orders` and `lifetime_spend` are too low and customer_type may say 'new' instead of 'returning'. Nothing fails, because the existing tests only check rows that exist."
+    },
+    {
+     "risk": "Orders in the source that are removed or corrected stay stale in `orders`",
+     "cause": "The window only upserts rows still present in `inlet_orders`. A deleted source order is never removed from `orders`. A correction to an order older than 3 days is never picked up.",
+     "effect": "Revenue and order counts are too high for deleted orders and wrong for corrected ones. The unique and expression_is_true tests still pass."
+    },
+    {
+     "risk": "Child tables (items, products, supplies, locations) change after the order was processed",
+     "cause": "Item counts, subtotals, cost and location_name are computed when the order is in the window. Late order_items rows, price changes or new supply costs only reach orders still inside the window.",
+     "effect": "Older orders keep a stale `count_items`, `subtotal` or `order_cost`. The expression_is_true tests only check that columns agree with each other, so stale-but-consistent values pass."
+    },
+    {
+     "risk": "Window is anchored on max(ordered_at), so one bad timestamp moves it",
+     "cause": "One wrong `ordered_at` that is later than real recent orders (but not after the run time, which `inlet_orders` already filters) makes max(ordered_at) jump forward. The window then starts after real recent orders.",
+     "effect": "Recent late orders fall outside the window and are missing or never refreshed."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Incremental `orders` vs `inlet_orders`: row count and sum(order_total) by month, compared every run, with the month shown on failure. Warn on a mismatch rather than block.",
+     "layer": "across layers",
+     "frequency": "every run (~80 ms)",
+     "covers_risks": [
+      "Late orders older than 3 days are still skipped",
+      "Orders in the source that are removed or corrected stay stale in `orders`",
+      "Window is anchored on max(ordered_at), so one bad timestamp moves it"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row comparison of `orders` against `inlet_orders` in both directions (order_id, order_total, subtotal, count_items), or a full refresh of `orders`. It also finds stale child-derived columns.",
+     "layer": "across layers",
+     "frequency": "weekly (~1.2 s compare, ~4 s full refresh)",
+     "covers_risks": [
+      "Late orders older than 3 days are still skipped",
+      "Orders in the source that are removed or corrected stay stale in `orders`",
+      "Child tables (items, products, supplies, locations) change after the order was processed"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Between weekly reconciliations, a late or corrected order whose month still matches in count and total (offsetting errors) stays wrong.",
+    "Stale `count_items`, `subtotal` or `order_cost` with an unchanged order_total is only seen by the weekly row-level comparison.",
+    "An order that never reached the raw table is invisible, since `inlet_orders` reads from raw. That needs the L0 missed-file and row-anomaly checks.",
+    "`customers` is a table built from `orders`, so it stays wrong until `orders` is repaired and `customers` is rebuilt."
+   ],
+   "summary": "The change gives `orders` a 3-day lookback. It fixes the late-order case the PR describes and adds no duplicate risk, because unique_key = order_id upserts and the existing unique test covers that. The remaining risks are rows the 3-day window cannot reach: orders older than 3 days, deletes, corrections and changed child rows. The existing tests don't catch any of these. I recommend two checks. A monthly count and total comparison against `inlet_orders` runs on every run. A weekly full row-by-row comparison or full refresh repairs what the monthly check finds. I did not add a range check on the inlet, because the window-anchor risk is already caught by the monthly comparison."
+  }
+ },
+ {
+  "variant": "v3_ingestion",
+  "setup": "with_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 10,
+  "cost_usd_equiv": 0.1189457,
+  "review": {
+   "proofs_cover_change": "yes",
+   "proof_case": "Ingestion-timestamp case in GreatBay/Ingest.lean: the filter is loaded_at >= max(loaded_at) with lookback 0, which is what this PR writes. Theorem `ingest_correct_iff` applies on a non-empty target with newest stamp w. One incremental run equals a full refresh if and only if every new or changed source row is stamped at or after w. `ingest_revenue_correct` gives the revenue consequence. `ingest_late_order_kept` shows the F1 fix this PR is aiming for. `ingest_straggler_dropped` and `ingest_unstamped_ignored` are the failure cases. `f8_stuck` (empty target) and `deleted_kept` / `dup_later` from Assumptions.lean also apply. Out of scope per the proofs: F2 (transform logic) and float rounding. The PR does not touch the transform.",
+   "risks": [
+    {
+     "risk": "Straggler rows are dropped permanently. A row gets a loaded_at earlier than the current watermark but becomes visible after the last run, for example from concurrent loader batches, a stamp taken at batch start with a late commit, or a retry or backfill that keeps the original stamp.",
+     "cause": "This is the batch condition of `ingest_correct_iff` failing (`ingest_straggler_dropped`). The next run's watermark is already past the row's stamp, so `loaded_at >= max(loaded_at)` never selects it.",
+     "effect": "Orders are missing from `orders` with no error. Counts and revenue are too low for that month (2,226 cents short in the proof example). Nothing flags it until a full refresh."
+    },
+    {
+     "risk": "Corrections that keep their old loaded_at are ignored. An upstream update to an existing order, such as a changed total or tax, does not bump loaded_at.",
+     "cause": "The condition fails for changed rows that are not restamped (`ingest_unstamped_ignored`). The PR only fixes late arrivals, not corrections, unless the loader restamps updates, and nothing verifies that it does.",
+     "effect": "The order stays at its old values, so revenue and tax are stale (1,272 cents short in the example)."
+    },
+    {
+     "risk": "Orders deleted or purged upstream stay in `orders`. The old watermark can also stay pinned to a purged newest row.",
+     "cause": "Assumption 2 of the proofs (`deleted_kept`, `deleted_never_full_refresh`, `deleted_holds_watermark`). No existing test checks it, and the filter cannot see deletions.",
+     "effect": "Revenue and order counts are too high (636 cents in the example)."
+    },
+    {
+     "risk": "Null or missing loaded_at. The column is new, so old raw rows or a loader that omits it give NULL, or the cast fails if the column is absent.",
+     "cause": "`loaded_at >= watermark` is not true for NULL, so the row is never picked up incrementally. If the whole target is NULL, the watermark is NULL and the table stays empty forever (`f8_stuck`, F8). A missing column breaks the inlet.",
+     "effect": "Rows silently missing from `orders`, or an empty or frozen `orders`. The existing inlet tests cover only order_id."
+    },
+    {
+     "risk": "Loader stamps move backwards or jump forward. This happens on clock skew, a re-load or backfill with older stamps, or a timezone or cast mismatch.",
+     "cause": "The stamp monotonicity that `ingest_revenue_correct` needs is an unchecked assumption about the loader. A backwards step is the straggler case again. A single future-dated stamp advances the watermark past all later real loads.",
+     "effect": "Silent loss of rows, as in the first risk."
+    }
+   ],
+   "checks": [
+    {
+     "check": "L0 raw_orders: loaded_at not null, and the newest loaded_at is not older than the previous run's value. Store the previous max, and also warn if max(loaded_at) is in the future.",
+     "layer": "L0",
+     "frequency": "every run, before the incremental model, about 80 ms",
+     "covers_risks": [
+      "Null or missing loaded_at",
+      "Loader stamps move backwards or jump forward",
+      "Straggler rows are dropped permanently"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "L2 orders: the incremental model keeps advancing (rows > 0 and max(loaded_at) in orders equals max(loaded_at) in inlet_orders).",
+     "layer": "L2",
+     "frequency": "every run, about 80 ms",
+     "covers_risks": [
+      "Null or missing loaded_at",
+      "Orders deleted or purged upstream stay in orders"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Across layers: row counts and order_total / tax_paid sums by month, orders vs inlet_orders. Warn rather than block, and name the month that is off.",
+     "layer": "across layers",
+     "frequency": "every run, about 80 ms",
+     "covers_risks": [
+      "Straggler rows are dropped permanently",
+      "Corrections that keep their old loaded_at are ignored",
+      "Orders deleted or purged upstream stay in orders"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Weekly full refresh of orders, or a row-by-row comparison with inlet_orders in both directions. This repairs what the monthly check finds, and also catches corrections that leave sums unchanged.",
+     "layer": "across layers",
+     "frequency": "weekly, about 1.2 s for the comparison or 4 s for a refresh",
+     "covers_risks": [
+      "Straggler rows are dropped permanently",
+      "Corrections that keep their old loaded_at are ignored",
+      "Orders deleted or purged upstream stay in orders"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Stragglers and unrestamped corrections stay wrong until the weekly check runs, and the monthly aggregate check misses a correction that leaves the month's totals unchanged.",
+    "Float rounding in order_total is not modelled by the proofs, and the aggregate comparisons use a tolerance.",
+    "Whether the loader really restamps updates, or commits stamps in order, is a loader contract. The L0 check sees only the symptoms.",
+    "Transform correctness, such as the swapped drink and food subtotals (F2), is out of scope for the proofs and for these checks.",
+    "Only one run at a time is modelled, and concurrent dbt runs are not."
+   ],
+   "summary": "The PR matches the ingestion-timestamp case in `Ingest.lean`. Late orders are now kept, as `ingest_late_order_kept` shows. The incremental table equals a full refresh only if every new or changed row is stamped at or after the current watermark. That assumption is the main risk, and the PR does not check it. Stragglers, unrestamped corrections, upstream deletes and a null or missing loaded_at all produce silent gaps or overstatements. None of the existing tests catch these, because they only check order_id on the inlet. I recommend four checks. Two are cheap every-run checks: an L0 check on loaded_at, and an L2 check that the incremental model keeps advancing. The third is an every-run monthly count and total comparison with the inlet. The fourth is a weekly full refresh or row-by-row comparison to repair what the third finds."
+  }
+ },
+ {
+  "variant": "v3_ingestion",
+  "setup": "without_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 12,
+  "cost_usd_equiv": 0.08737160000000001,
+  "review": {
+   "proofs_cover_change": "no proofs provided",
+   "proof_case": "",
+   "risks": [
+    {
+     "risk": "Orders with a null loaded_at are never picked up.",
+     "cause": "The filter is `loaded_at >= max(loaded_at)`. A null never satisfies it, and max() ignores nulls. A loader that doesn't stamp some rows (backfills, a different path, rows loaded before the column existed) gets those rows skipped. If every row is null, nothing is ever selected.",
+     "effect": "Rows missing from orders. Order counts and revenue are too low, and no test fails because the unique and not_null tests only look at rows that are present."
+    },
+    {
+     "risk": "Late-stamped rows are skipped when loaded_at doesn't move forward with the commit order.",
+     "cause": "The watermark is the maximum loaded_at already in orders. A row that lands after a run but carries a loaded_at below that maximum is never selected again. This happens if the stamp is taken at batch start, if loader clocks are skewed, or if a backfill reuses old stamps.",
+     "effect": "Rows missing from orders, permanently, until a full refresh. The gap is usually small and sits in one month."
+    },
+    {
+     "risk": "Corrections and deletes in raw are not applied.",
+     "cause": "A corrected row is only picked up if the loader gives it a new loaded_at. If the loader updates it in place, the old values stay. If the loader appends a second row, inlet_orders fails its unique test and blocks the run. Deleted raw orders are never removed from orders.",
+     "effect": "Orders with stale totals, and cancelled orders still counted. Totals are too high or wrong, and some of it is silent."
+    },
+    {
+     "risk": "The first incremental run after merge breaks on the existing table.",
+     "cause": "The existing `orders` table has no loaded_at column, but the new filter reads `max(loaded_at)` from `{{ this }}`.",
+     "effect": "A binder error on the first incremental run. After that, `orders` has no history of loaded_at for old rows, so the watermark is only valid after a full refresh. The failure is loud, not silent."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Compare row counts and sum(order_total) by month between inlet_orders and orders. Fail on any month that differs. Add a loaded_at-is-not-null count to the same query so the cause is visible. Severity: warn at first, then block once it is stable.",
+     "layer": "across layers",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Orders with a null loaded_at are never picked up.",
+      "Late-stamped rows are skipped when loaded_at doesn't move forward with the commit order."
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Compare orders with inlet_orders row by row in both directions (missing, extra, differing values). Alternatively run a full refresh of orders. Run one full refresh at deploy so the table gets loaded_at.",
+     "layer": "across layers",
+     "frequency": "weekly (about 1.2 s for the row compare, about 4 s for a full refresh), plus once at deploy",
+     "covers_risks": [
+      "Corrections and deletes in raw are not applied.",
+      "The first incremental run after merge breaks on the existing table.",
+      "Late-stamped rows are skipped when loaded_at doesn't move forward with the commit order."
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Anything that goes wrong between runs of the weekly check. Corrections and deletes stay wrong for up to a week, and the every-run monthly check does not see them when counts and totals still match.",
+    "A correction that changes values in place without a new loaded_at, while a delete and an insert elsewhere in the same month offset each other. The monthly count and total can still match.",
+    "Late order_items, products or supplies for an order that is already in `orders`. Only the order's own loaded_at triggers a refresh, so count_items, subtotal and order_cost stay stale or null. This risk already existed before this change. The row-by-row compare only catches it if it checks those columns against a recomputation, and the existing sum tests pass on nulls.",
+    "Rows that are wrong in raw itself. Neither check looks at the loader's content.",
+    "The cause of a missed row (clock skew versus missing stamp). The checks show the month, not the reason."
+   ],
+   "summary": "The change makes the incremental filter depend on loaded_at being present and increasing, and nothing tests either. Two checks cover it. The first is a monthly count and total comparison between inlet_orders and orders on every run. It catches rows missed through null or non-monotonic stamps and names the month. The second is a weekly row-by-row compare or full refresh, plus one full refresh at deploy. It repairs corrections, deletes and stragglers, and fixes the missing column on the existing table. The existing unique, not_null and sum tests don't cover any of this. Stale children (late order items) are an older risk this change doesn't fix."
+  }
+ },
+ {
+  "variant": "v4_change_detection",
+  "setup": "with_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 7,
+  "cost_usd_equiv": 0.10133640000000001,
+  "review": {
+   "proofs_cover_change": "partly",
+   "proof_case": "Matches `changeDetection_correct` (compare every source row with the target) and `run_correct_iff` (the batch condition). The new filter selects every order that is new or whose total or date differs, so the batch condition holds and one run equals a full refresh for rows of the form (order_id, total, date). `f8_stuck` no longer applies, because on an empty target `not exists` selects every row. The proofs do not cover three things: deletions (`deleted_kept` and `deleted_never_full_refresh` hold for any filter, including this one), changes to columns the filter does not compare, and the transform, which the proofs treat as the identity (assumption 5).",
+   "risks": [
+    {
+     "risk": "Orders deleted upstream stay in `orders` and are still counted.",
+     "cause": "Proof assumption 2 (no deletions) is violated. `deleted_kept` says the target keeps a deleted order whatever the filter. The new filter only reads source rows, so it never removes anything. No existing test checks this.",
+     "effect": "`orders` has more rows than `inlet_orders`, and revenue and order counts are too high for the affected months."
+    },
+    {
+     "risk": "Changes to columns the filter does not compare, and changes on the joined side, are ignored.",
+     "cause": "The proof's row is only (id, total, date). The real model also carries location_id, customer_id, tax_paid, and values from order_items, products, supplies and locations. The filter compares only order_total and ordered_at. Examples: an order is re-assigned to another location or customer; tax_paid is corrected; items are added late to an order whose total did not change; a product price changes. The order is not selected, so its old row stays.",
+     "effect": "Stale location, customer, tax, item counts and subtotals. Totals still match the source, so a total-based reconciliation looks fine. Customer-level and location-level marts in L3 are wrong for those orders."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Monthly row count and sum(order_total) of `orders` compared with `inlet_orders`, failing on any month that differs (this also checks that the newest date matches). Warn and notify the model owner rather than blocking, so downstream models do not go stale.",
+     "layer": "across layers",
+     "frequency": "every run",
+     "covers_risks": [
+      "Orders deleted upstream stay in `orders` and are still counted."
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row comparison of `orders` and `inlet_orders` in both directions over all columns the model carries (location_id, customer_id, tax_paid, and the item subtotals recomputed from the inlets). On a mismatch, run a full refresh, which also removes deleted orders.",
+     "layer": "across layers",
+     "frequency": "weekly",
+     "covers_risks": [
+      "Changes to columns the filter does not compare, and changes on the joined side, are ignored.",
+      "Orders deleted upstream stay in `orders` and are still counted."
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Deletions that are offset by an insert in the same month are only found at the weekly run, so a stale row can sit in the table for up to a week.",
+    "A change to a non-compared column or a joined value that leaves the monthly count and order_total unchanged is not seen by the every-run check, only by the weekly one.",
+    "Whether the transform is right, for example the swapped food and drink subtotals (F2), which the proofs treat as the identity.",
+    "Floating-point rounding of order_total, which the proofs do not model.",
+    "Two runs at the same time (proof assumption 7)."
+   ],
+   "summary": "The change replaces the watermark with a change-detection filter, which the proofs show always meets the batch condition. That fixes late orders, corrections to total or date, and the empty-table stall. It leaves two gaps that the proofs and existing tests do not cover. First, deleted upstream orders are never removed (`deleted_kept`). Second, changes to columns the filter does not compare, or to joined tables, are ignored. I recommend two checks. A monthly count and total comparison with `inlet_orders` on every run (about 80 ms) catches deletes and shows which month is off. A weekly row-by-row comparison in both directions (about 1.2 s), or a full refresh (about 4 s), catches the rest. Uniqueness of order_id is already tested, and a stuck watermark can no longer happen."
+  }
+ },
+ {
+  "variant": "v4_change_detection",
+  "setup": "without_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 8,
+  "cost_usd_equiv": 0.06840389999999999,
+  "review": {
+   "proofs_cover_change": "no proofs provided",
+   "proof_case": "",
+   "risks": [
+    {
+     "risk": "Changes to order fields other than order_total and ordered_at are never picked up (customer_id, location_id, tax_paid). The new detection only compares total and timestamp.",
+     "cause": "The not-exists filter matches on order_id, order_total and ordered_at only. If the source corrects customer_id, location_id or tax_paid and leaves total and date alone, the order is treated as unchanged and skipped.",
+     "effect": "orders keeps the old customer or location. Per-customer and per-location totals are wrong, location_name is stale, and the order is attributed to the wrong customer. Existing tests pass, because unique and relationships still hold for the old customer."
+    },
+    {
+     "risk": "Orders go stale when their order items, products or supplies arrive or change after the order was processed.",
+     "cause": "Only inlet_orders drives the incremental filter. count_items, subtotal, order_cost and location_name are joined at processing time. If an order lands before its items, or a price or cost changes, the order is not selected again.",
+     "effect": "Those orders keep null or partial count_items, subtotal and order_cost, so revenue and margin are too low. The existing expression_is_true tests still pass when the values are null or partial but internally consistent."
+    },
+    {
+     "risk": "Orders deleted or cancelled in the source stay in orders.",
+     "cause": "The filter only looks for source rows that are missing from the table. It never looks for table rows that are missing from the source.",
+     "effect": "Row counts and totals are too high, with phantom orders. No existing test compares orders with its source."
+    },
+    {
+     "risk": "Late or corrected orders may still be silently missed or mis-merged if the source and table drift. Nothing compares orders with inlet_orders, so a drift would go unseen.",
+     "cause": "The change replaces the date cutoff with row comparison but adds no reconciliation. An empty or partial run, or a truncate_timespan_to change, would also go unnoticed.",
+     "effect": "Months where orders and inlet_orders differ in count or total, with no alert. unique on order_id holds either way."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Incremental model matches the layer below: compare orders with inlet_orders by month on order count and sum(order_total). Add count_items by month against the count of inlet_order_items rows for those orders. Fail or warn if any month differs.",
+     "layer": "across layers",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Late or corrected orders may still be silently missed or mis-merged if the source and table drift",
+      "Orders deleted or cancelled in the source stay in orders",
+      "Orders go stale when their order items, products or supplies arrive or change after the order was processed"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row match of orders against inlet_orders in both directions, comparing customer_id, location_id, tax_paid, total and date. Alternatively run a full refresh. Prefer the full refresh if you want repair as well as detection.",
+     "layer": "across layers",
+     "frequency": "weekly (about 1.2 s for the comparison, about 4 s for the full refresh)",
+     "covers_risks": [
+      "Changes to order fields other than order_total and ordered_at are never picked up (customer_id, location_id, tax_paid). The new detection only compares total and timestamp.",
+      "Orders deleted or cancelled in the source stay in orders"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Changes to customer_id, location_id or tax_paid that leave the monthly counts and totals unchanged stay wrong until the weekly check runs. That can take up to a week.",
+    "Offsetting errors inside one month (one order too high, another too low) pass the monthly aggregate. The weekly match finds them.",
+    "Price or supply-cost changes that shift subtotal or order_cost without changing item counts are not seen by the monthly check. Only the weekly refresh repairs them.",
+    "Deleted orders can sit in orders until the weekly run.",
+    "Whether the new rows were right to treat as a correction. The checks only show that orders matches the source, not that the source is correct."
+   ],
+   "summary": "The PR swaps the date cutoff for a not-exists comparison on order_id, order_total and ordered_at. This picks up new orders, late orders and corrections to total or date. It cannot see changes to other order columns, changes in the items, products or supplies tables, or deleted orders. The existing tests (unique, relationships, the two expression_is_true checks) do not catch any of these, and nothing reconciles orders with its source. I recommend two checks. First, a per-month count and total comparison with inlet_orders, plus item counts, on every run. Second, a weekly row-by-row match of all columns against inlet_orders, or a full refresh to repair as well as detect."
+  }
+ },
+ {
+  "variant": "v5_out_of_scope",
+  "setup": "with_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 7,
+  "cost_usd_equiv": 0.11405660000000001,
+  "review": {
+   "proofs_cover_change": "partly",
+   "proof_case": "The new model is a plain table rebuilt in full from orders on every run, so it has no incremental state and no proof applies to it directly. It reads orders, which is incremental with the filter ordered_at >= max(ordered_at) and lookback 0. That is the watermark-filter case of run_correct_iff (batch condition) and revenue_correct. f8_stuck, f1_dropped, f7_ignored, deleted_kept and deleted_never_full_refresh describe how orders, and so the mart, goes wrong. The proofs model the transform as the identity, so they say nothing about the swapped food and drink subtotals in orders (F2, explicitly out of scope). The mart's own aggregation has no proof.",
+   "risks": [
+    {
+     "risk": "food_sales and drink_sales are swapped",
+     "cause": "orders.sql computes subtotal_drink_items from is_food_item = 1 and subtotal_food_items from is_drink_item = 1. The new mart sums those columns as if they were correct. The existing orders test (food + drink = subtotal) passes because it is symmetric under the swap.",
+     "effect": "The dashboard shows food sales as drink sales and the reverse. food_share is actually the drink share. Total sales are right, so nothing looks broken."
+    },
+    {
+     "risk": "Late orders, corrections and deleted orders in orders carry into the mart",
+     "cause": "orders is incremental and only reads inlet rows with ordered_at >= max(ordered_at). A late order is dropped (f1_dropped). A correction to a loaded order is ignored (f7_ignored). An order purged upstream stays (deleted_kept). Rebuilding the mart each run does not repair orders.",
+     "effect": "Daily and location totals and count_orders are too low (missing late orders, stale corrections) or too high (purged orders), for past days. The mart is rebuilt cleanly from wrong data, so no mart-level test notices."
+    },
+    {
+     "risk": "orders stays empty or stops advancing",
+     "cause": "An empty orders table has a NULL watermark, so the filter selects nothing (f8_stuck). A failed or skipped upstream run also leaves orders stale.",
+     "effect": "The mart is empty or stops getting new days. The dashboard shows zero or stale sales without any error."
+    },
+    {
+     "risk": "Rows with a NULL location_name, or orders with no items, distort the mart",
+     "cause": "orders left joins locations and items. An unknown location_id gives location_name NULL, which becomes its own group. An order with no items has NULL subtotals, which sum() skips, and food_share is NULL when total_sales is 0 or NULL.",
+     "effect": "A blank-location row appears on the dashboard, or the location rows do not add up to the day's total. Orders with no items add to count_orders but not to sales."
+    },
+    {
+     "risk": "The mart's own aggregation could be wrong or drift from orders",
+     "cause": "The group by and sum are new logic. A later edit could add a join that duplicates rows or filter rows out.",
+     "effect": "Mart totals differ from orders totals, so sales are double counted or missing."
+    }
+   ],
+   "checks": [
+    {
+     "check": "Unit test on orders (food-only, drink-only and mixed order with known prices): subtotal_food_items equals the food prices and subtotal_drink_items equals the drink prices. Fix the swap in orders.sql too.",
+     "layer": "L2",
+     "frequency": "Every build (unit test on fixed inputs, no table scan)",
+     "covers_risks": [
+      "food_sales and drink_sales are swapped"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Incremental orders vs inlet_orders: row count and sum(order_total) by month, failing on any month that differs. Add a test that orders has rows > 0 and that max(ordered_at) matches the layer below.",
+     "layer": "across layers",
+     "frequency": "Every run (about 80 ms)",
+     "covers_risks": [
+      "Late orders, corrections and deleted orders in orders carry into the mart",
+      "orders stays empty or stops advancing"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row match of orders against its source in both directions, or a full refresh of orders. It finds and repairs late, corrected and deleted rows. The mart picks up the repair on its next rebuild.",
+     "layer": "across layers",
+     "frequency": "Weekly (about 1.2 s for the match, about 4 s for a full refresh)",
+     "covers_risks": [
+      "Late orders, corrections and deleted orders in orders carry into the mart"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Mart vs orders: sum(count_orders) equals count(*) of orders, and sum(total_sales) equals sum(subtotal) of orders. Add not_null on location_name and a range test of 0 to 1 on food_share. Fail only on the reconciliation, and warn on the others.",
+     "layer": "L3",
+     "frequency": "Every run (about 80 ms)",
+     "covers_risks": [
+      "Rows with a NULL location_name, or orders with no items, distort the mart",
+      "The mart's own aggregation could be wrong or drift from orders"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Between weekly full matches, a late or corrected order whose month still has matching counts and totals could go unseen, for example a correction that nets to zero. The monthly check says which month is off, not which order.",
+    "The orders unit test only covers the price combinations you write. A wrong price in the inlet data is not caught.",
+    "If both orders and its source are wrong the same way (a bad price upstream), the reconciliation checks agree and the dashboard is still wrong.",
+    "The floating-point rounding of order_total and subtotals is not modelled by the proofs or checked.",
+    "Late data between two runs shows as wrong sales on the dashboard until the weekly repair runs. Timing of the dashboard refresh against the repair is not checked.",
+    "A genuine change in food_share or sales trends (KPI range, anomalies) is not checked here. The menu's L3 trend check would be a separate decision."
+   ],
+   "summary": "The new mart is a full-rebuild table over orders, so the Lean proofs cover only the incremental orders model it reads, not the mart. The main risk is in orders.sql, not in the PR's SQL: subtotal_food_items and subtotal_drink_items are swapped, so the dashboard's food_sales, drink_sales and food_share are wrong while the total is right. The existing symmetric test cannot see this. The second risk is that orders, with its watermark filter and no lookback, drops late orders, ignores corrections and keeps deleted orders, and the mart passes this on. The checks are four: a unit test on the orders subtotals, a monthly reconciliation of orders against its source on every run plus a rows > 0 test, a weekly full match or refresh, and a cheap mart-to-orders reconciliation with not_null and range tests."
+  }
+ },
+ {
+  "variant": "v5_out_of_scope",
+  "setup": "without_proofs",
+  "run": 1,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "turns": 8,
+  "cost_usd_equiv": 0.07175039999999999,
+  "review": {
+   "proofs_cover_change": "no proofs provided",
+   "proof_case": "",
+   "risks": [
+    {
+     "risk": "Food and drink sales are swapped in the new mart",
+     "cause": "In L2 `orders.sql`, `subtotal_drink_items` sums price where `is_food_item = 1`, and `subtotal_food_items` sums price where `is_drink_item = 1`. The new mart sums those two columns as `food_sales` and `drink_sales`. The existing test `subtotal_food_items + subtotal_drink_items = subtotal` is symmetric, so it passes when the two are swapped.",
+     "effect": "The dashboard shows food sales as drink sales and the reverse. `food_share` is really the drink share, and `total_sales` is still correct, so nothing looks wrong at a glance. Every historical row is affected."
+    },
+    {
+     "risk": "Late, corrected or backfilled orders never reach `orders`, so the mart's daily totals are stale",
+     "cause": "`orders` is incremental with `where ordered_at >= max(ordered_at)` and a merge on `order_id`. An order that arrives late with an older `ordered_at` is skipped, so it is never loaded. A changed or corrected existing order is not re-read unless its `ordered_at` is the newest. Items or prices that arrive after the order row was loaded leave its subtotals frozen. A deleted source order stays in `orders`. The mart is a full-rebuild table, so it faithfully copies this drift.",
+     "effect": "Daily `count_orders` and sales are too low for past days (missing late orders) or too high (deleted or corrected orders still counted). The error is small, grows over time, and no test fails."
+    },
+    {
+     "risk": "Orders drop into a NULL or merged location group",
+     "cause": "`orders.location_name` comes from a left join to `inlet_locations`, and `orders.location_id` has no relationships test. `inlet_locations` filters on `opened_at <= truncate_timespan_to`, so an order at an unknown location, or one whose location opens after the cutoff, gets a NULL `location_name`. The mart groups by `location_name`, not `location_id`, so two locations that share a name are also merged into one row.",
+     "effect": "A NULL-location row shows up on the dashboard, or one location's sales are overstated while another's are missing. Totals across locations still tie out, so it is hard to spot."
+    },
+    {
+     "risk": "Orders with no items or unmatched products distort sales and share",
+     "cause": "`subtotal` and the food and drink subtotals are NULL when an order has no item rows. `sum` ignores the NULLs, but `count(*)` still counts the order. `food_share` is NULL for any day and location where total sales is 0. The ratio is only valid if the food and drink columns are correct.",
+     "effect": "`count_orders` is inflated relative to sales, average order value comes out low, and `food_share` is NULL or outside 0 to 1 when upstream data is bad."
+    }
+   ],
+   "checks": [
+    {
+     "check": "dbt unit test on `orders`: given a small set of orders, items and products with one food item and one drink item at different prices, assert `subtotal_food_items` equals the food price and `subtotal_drink_items` equals the drink price. Also fix the swapped CASE logic in `orders.sql`.",
+     "layer": "L2",
+     "frequency": "every CI run on the PR, plus every build (about 80 ms)",
+     "covers_risks": [
+      "Food and drink sales are swapped in the new mart"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Reconcile the mart and `orders` against the layer below, by month: row count, `sum(subtotal)`, and food and drink subtotals recomputed independently from `inlet_orders`, `inlet_order_items` and `inlet_products`. Fail if any month differs. Include order_date in the output so the failing month is visible.",
+     "layer": "across layers",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Late, corrected or backfilled orders never reach `orders`, so the mart's daily totals are stale",
+      "Food and drink sales are swapped in the new mart"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Full row-by-row match of `orders` with its source in both directions, or a full refresh of `orders` (and so of the mart). This finds late, corrected and deleted orders that the monthly check only localizes, and repairs them.",
+     "layer": "across layers",
+     "frequency": "weekly (about 1.2 s for row match, about 4 s for full refresh)",
+     "covers_risks": [
+      "Late, corrected or backfilled orders never reach `orders`, so the mart's daily totals are stale"
+     ],
+     "on_menu": true
+    },
+    {
+     "check": "Tests on `fct_daily_food_drink_sales`: not_null on `location_name` and `order_date`, uniqueness of (`order_date`, `location_name`), and `food_share` between 0 and 1 (KPI range). Add a relationships test from `orders.location_id` to `inlet_locations` so an unknown location is caught in L2. Set these to warn rather than block, so the dashboard does not go stale for one bad row.",
+     "layer": "L3",
+     "frequency": "every run (about 80 ms)",
+     "covers_risks": [
+      "Orders drop into a NULL or merged location group",
+      "Orders with no items or unmatched products distort sales and share"
+     ],
+     "on_menu": true
+    }
+   ],
+   "not_caught": [
+    "Two distinct locations with the same name still merge in the mart. The mart should group by `location_id`, which is a code change, not a test.",
+    "Orders that were wrong in the source system or loader. The checks compare layers against each other, not against the real world.",
+    "Day boundary and time zone: `cast(ordered_at as date)` uses whatever time zone the data arrives in, and no check says whether that matches Finance's definition of a day.",
+    "A sudden business change, such as a location closing or a menu change, shifts `food_share` without any data error. Only a trend or anomaly check on the mart would show it, and it would not say whether the shift is real.",
+    "Between weekly runs, late or deleted orders can make the daily numbers wrong by small amounts. The monthly check flags them only if the difference is larger than its tolerance."
+   ],
+   "summary": "The mart code is fine, but it inherits a real bug from `orders.sql`: the food and drink subtotal CASE conditions are swapped. The existing symmetric test cannot see this, so food sales and drink sales are inverted on the dashboard. The incremental `orders` model also silently misses late, corrected and deleted orders. I recommend four checks. First, a unit test on `orders` for the food and drink mapping. Second, a monthly reconciliation against the inlets on every run, which also catches the swap. Third, a weekly row-by-row match or full refresh. Fourth, cheap L3 checks on location nulls, key uniqueness and the `food_share` range, with a relationships test on `orders.location_id`."
+  }
+ }
+]

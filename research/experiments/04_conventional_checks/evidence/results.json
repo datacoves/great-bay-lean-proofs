@@ -1,0 +1,1401 @@
+{
+  "unit": {
+    "unit_original": {
+      "seed": {
+        "returncode": 0,
+        "seconds": 13.31,
+        "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": []
+      },
+      "build_models": {
+        "returncode": 0,
+        "seconds": 6.04,
+        "summary": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9",
+        "failed": [],
+        "passed": []
+      },
+      "unit_tests": {
+        "returncode": 1,
+        "seconds": 5.67,
+        "summary": "Done. PASS=0 WARN=0 ERROR=3 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3",
+        "failed": [
+          "1 orders::ut_food_and_drink_subtotals .............................. [FAIL 1 in 0.60s]",
+          "1 orders::ut_correction_is_applied ................................. [FAIL 1 in 0.61s]",
+          "1 orders::ut_late_order_is_loaded .................................. [FAIL 1 in 0.60s]"
+        ],
+        "passed": []
+      }
+    },
+    "unit_lookback": {
+      "seed": {
+        "returncode": 0,
+        "seconds": 11.95,
+        "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": []
+      },
+      "build_models": {
+        "returncode": 0,
+        "seconds": 5.65,
+        "summary": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9",
+        "failed": [],
+        "passed": []
+      },
+      "unit_tests": {
+        "returncode": 1,
+        "seconds": 5.35,
+        "summary": "Done. PASS=0 WARN=0 ERROR=3 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3",
+        "failed": [
+          "1 orders::ut_food_and_drink_subtotals .............................. [FAIL 1 in 0.57s]",
+          "1 orders::ut_correction_is_applied ................................. [FAIL 1 in 0.58s]",
+          "1 orders::ut_late_order_is_loaded .................................. [FAIL 1 in 0.58s]"
+        ],
+        "passed": []
+      }
+    },
+    "unit_sanity_no_filter_unswapped": {
+      "seed": {
+        "returncode": 0,
+        "seconds": 11.93,
+        "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": []
+      },
+      "build_models": {
+        "returncode": 0,
+        "seconds": 5.46,
+        "summary": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9",
+        "failed": [],
+        "passed": []
+      },
+      "unit_tests": {
+        "returncode": 0,
+        "seconds": 5.35,
+        "summary": "Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3",
+        "failed": [],
+        "passed": [
+          "orders::ut_late_order_is_loaded .................................... [PASS in 0.59s]",
+          "orders::ut_food_and_drink_subtotals ................................ [PASS in 0.60s]",
+          "orders::ut_correction_is_applied ................................... [PASS in 0.60s]"
+        ]
+      }
+    }
+  },
+  "diff": {
+    "seed": {
+      "returncode": 0,
+      "seconds": 12.6,
+      "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+      "failed": [],
+      "passed": []
+    },
+    "baseline_run": {
+      "returncode": 0,
+      "seconds": 5.85,
+      "summary": "Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9",
+      "failed": [],
+      "passed": []
+    },
+    "incremental_run": {
+      "returncode": 0,
+      "seconds": 5.12,
+      "summary": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1",
+      "failed": [],
+      "passed": []
+    },
+    "full_refresh_run": {
+      "returncode": 0,
+      "seconds": 8.37,
+      "summary": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1",
+      "failed": [],
+      "passed": []
+    },
+    "diff_seconds": 0.027,
+    "diff_rows": [
+      [
+        "extra_or_different_in_incremental",
+        "930d6f58-fc46-4cfb-a282-279444807ee2"
+      ],
+      [
+        "missing_or_different_in_incremental",
+        "930d6f58-fc46-4cfb-a282-279444807ee2"
+      ],
+      [
+        "missing_or_different_in_incremental",
+        "exp04-late11d"
+      ],
+      [
+        "missing_or_different_in_incremental",
+        "exp04-late2d"
+      ]
+    ],
+    "rows_read": {
+      "source_orders": 59202,
+      "incremental_orders_selected": 2,
+      "full_refresh_orders_selected": 59202,
+      "diff_rows_compared": 118404
+    },
+    "watermark": "2017-08-31 19:32:00"
+  },
+  "property": {
+    "property_original": {
+      "trials": [
+        {
+          "seed": 1000,
+          "seconds": 69.2,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t0-o8"
+            ],
+            [
+              "extra_or_different_in_incremental",
+              "t0-o9"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o8"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t0-o1",
+              10.4
+            ]
+          ],
+          "corrections": [
+            "t0-o8",
+            "t0-o9"
+          ]
+        },
+        {
+          "seed": 1001,
+          "seconds": 46.0,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t1-o0"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o10"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o11"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o2"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o3"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o4"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o5"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o7"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t1-o2",
+              11.32
+            ],
+            [
+              "t1-o9",
+              2.25
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1002,
+          "seconds": 51.3,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t2-o5"
+            ],
+            [
+              "extra_or_different_in_incremental",
+              "t2-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t2-o5"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t2-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t2-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t2-o9",
+              7.99
+            ]
+          ],
+          "corrections": [
+            "t2-o5",
+            "t2-o6"
+          ]
+        },
+        {
+          "seed": 1003,
+          "seconds": 47.0,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t3-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t3-o8"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t3-o0",
+              7.48
+            ],
+            [
+              "t3-o6",
+              10.48
+            ],
+            [
+              "t3-o8",
+              10.64
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1004,
+          "seconds": 41.3,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t4-o2"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t4-o3"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t4-o7"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t4-o2",
+              11.0
+            ],
+            [
+              "t4-o3",
+              2.69
+            ],
+            [
+              "t4-o6",
+              3.21
+            ],
+            [
+              "t4-o7",
+              7.17
+            ],
+            [
+              "t4-o10",
+              4.84
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1005,
+          "seconds": 40.1,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t5-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t5-o9",
+              13.56
+            ]
+          ],
+          "corrections": [
+            "t5-o8"
+          ]
+        },
+        {
+          "seed": 1006,
+          "seconds": 53.1,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t6-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t6-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t6-o4"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t6-o2",
+              5.18
+            ],
+            [
+              "t6-o4",
+              11.87
+            ]
+          ],
+          "corrections": [
+            "t6-o1"
+          ]
+        },
+        {
+          "seed": 1007,
+          "seconds": 51.7,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t7-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t7-o9",
+              8.29
+            ]
+          ],
+          "corrections": [
+            "t7-o11"
+          ]
+        },
+        {
+          "seed": 1008,
+          "seconds": 39.9,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": true,
+          "diff": [],
+          "late_orders": [
+            [
+              "t8-o2",
+              3.01
+            ],
+            [
+              "t8-o3",
+              4.13
+            ],
+            [
+              "t8-o9",
+              1.74
+            ]
+          ],
+          "corrections": [
+            "t8-o6"
+          ]
+        },
+        {
+          "seed": 1009,
+          "seconds": 36.8,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t9-o2"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t9-o1",
+              4.85
+            ],
+            [
+              "t9-o2",
+              11.45
+            ],
+            [
+              "t9-o8",
+              8.59
+            ]
+          ],
+          "corrections": []
+        }
+      ],
+      "failures": 9,
+      "first_counterexample": {
+        "seed": 1000,
+        "orders": [
+          {
+            "id": "t0-o0",
+            "ts": "2017-09-23 13:42:00",
+            "day": 23.543342638316354,
+            "arrival": 23.543342638316354,
+            "late_days": 0.0,
+            "sub": 1600,
+            "tax": 96,
+            "items": [
+              "JAF-001",
+              "BEV-002"
+            ]
+          },
+          {
+            "id": "t0-o1",
+            "ts": "2017-09-16 12:27:00",
+            "day": 16.505828502655447,
+            "arrival": 26.903237057879174,
+            "late_days": 10.4,
+            "sub": 1900,
+            "tax": 114,
+            "items": [
+              "JAF-003",
+              "BEV-004"
+            ]
+          },
+          {
+            "id": "t0-o2",
+            "ts": "2017-09-11 15:51:00",
+            "day": 11.627877493219284,
+            "arrival": 11.627877493219284,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "JAF-003"
+            ]
+          },
+          {
+            "id": "t0-o3",
+            "ts": "2017-09-21 14:44:00",
+            "day": 21.596920520485313,
+            "arrival": 21.596920520485313,
+            "late_days": 0.0,
+            "sub": 1400,
+            "tax": 84,
+            "items": [
+              "JAF-004"
+            ]
+          },
+          {
+            "id": "t0-o4",
+            "ts": "2017-09-24 12:13:00",
+            "day": 24.532914566684106,
+            "arrival": 24.532914566684106,
+            "late_days": 0.0,
+            "sub": 500,
+            "tax": 30,
+            "items": [
+              "BEV-002"
+            ]
+          },
+          {
+            "id": "t0-o5",
+            "ts": "2017-09-09 07:00:00",
+            "day": 9.292616931296495,
+            "arrival": 9.292616931296495,
+            "late_days": 0.0,
+            "sub": 400,
+            "tax": 24,
+            "items": [
+              "BEV-005"
+            ]
+          },
+          {
+            "id": "t0-o6",
+            "ts": "2017-09-23 14:35:00",
+            "day": 23.621380003715952,
+            "arrival": 37.32420289823355,
+            "late_days": 13.7,
+            "sub": 1800,
+            "tax": 108,
+            "items": [
+              "JAF-001",
+              "BEV-004"
+            ]
+          },
+          {
+            "id": "t0-o7",
+            "ts": "2017-09-18 23:57:00",
+            "day": 18.963479772865256,
+            "arrival": 18.963479772865256,
+            "late_days": 0.0,
+            "sub": 400,
+            "tax": 24,
+            "items": [
+              "BEV-005"
+            ]
+          },
+          {
+            "id": "t0-o8",
+            "ts": "2017-09-11 14:38:00",
+            "day": 11.62433145988296,
+            "arrival": 11.62433145988296,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "BEV-001",
+              "BEV-001"
+            ]
+          },
+          {
+            "id": "t0-o9",
+            "ts": "2017-09-03 04:18:00",
+            "day": 3.174802218461041,
+            "arrival": 3.174802218461041,
+            "late_days": 0.0,
+            "sub": 1100,
+            "tax": 66,
+            "items": [
+              "JAF-001"
+            ]
+          },
+          {
+            "id": "t0-o10",
+            "ts": "2017-09-04 22:47:00",
+            "day": 4.951686064484914,
+            "arrival": 4.951686064484914,
+            "late_days": 0.0,
+            "sub": 2200,
+            "tax": 132,
+            "items": [
+              "JAF-001",
+              "JAF-001"
+            ]
+          },
+          {
+            "id": "t0-o11",
+            "ts": "2017-09-23 04:30:00",
+            "day": 23.196525604656625,
+            "arrival": 23.196525604656625,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "BEV-002",
+              "BEV-004"
+            ]
+          }
+        ],
+        "corrections": [
+          {
+            "id": "t0-o2",
+            "arrival": 31.451334142469044,
+            "sub": 1700,
+            "tax": 102
+          },
+          {
+            "id": "t0-o8",
+            "arrival": 25.011898574231715,
+            "sub": 1700,
+            "tax": 102
+          },
+          {
+            "id": "t0-o9",
+            "arrival": 22.876315387582373,
+            "sub": 1600,
+            "tax": 96
+          }
+        ],
+        "diff": [
+          [
+            "extra_or_different_in_incremental",
+            "t0-o8"
+          ],
+          [
+            "extra_or_different_in_incremental",
+            "t0-o9"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o1"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o8"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o9"
+          ]
+        ]
+      },
+      "total_seconds": 476.4
+    },
+    "property_lookback": {
+      "trials": [
+        {
+          "seed": 1000,
+          "seconds": 45.1,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t0-o8"
+            ],
+            [
+              "extra_or_different_in_incremental",
+              "t0-o9"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o8"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t0-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t0-o1",
+              10.4
+            ]
+          ],
+          "corrections": [
+            "t0-o8",
+            "t0-o9"
+          ]
+        },
+        {
+          "seed": 1001,
+          "seconds": 54.2,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t1-o0"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o10"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o11"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o2"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o3"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o4"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o5"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o7"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t1-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t1-o2",
+              11.32
+            ],
+            [
+              "t1-o9",
+              2.25
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1002,
+          "seconds": 47.4,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t2-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t2-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t2-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t2-o9",
+              7.99
+            ]
+          ],
+          "corrections": [
+            "t2-o5",
+            "t2-o6"
+          ]
+        },
+        {
+          "seed": 1003,
+          "seconds": 42.0,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t3-o6"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t3-o8"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t3-o0",
+              7.48
+            ],
+            [
+              "t3-o6",
+              10.48
+            ],
+            [
+              "t3-o8",
+              10.64
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1004,
+          "seconds": 38.2,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": true,
+          "diff": [],
+          "late_orders": [
+            [
+              "t4-o2",
+              11.0
+            ],
+            [
+              "t4-o3",
+              2.69
+            ],
+            [
+              "t4-o6",
+              3.21
+            ],
+            [
+              "t4-o7",
+              7.17
+            ],
+            [
+              "t4-o10",
+              4.84
+            ]
+          ],
+          "corrections": []
+        },
+        {
+          "seed": 1005,
+          "seconds": 57.1,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t5-o9"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t5-o9",
+              13.56
+            ]
+          ],
+          "corrections": [
+            "t5-o8"
+          ]
+        },
+        {
+          "seed": 1006,
+          "seconds": 54.4,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "extra_or_different_in_incremental",
+              "t6-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t6-o1"
+            ],
+            [
+              "missing_or_different_in_incremental",
+              "t6-o4"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t6-o2",
+              5.18
+            ],
+            [
+              "t6-o4",
+              11.87
+            ]
+          ],
+          "corrections": [
+            "t6-o1"
+          ]
+        },
+        {
+          "seed": 1007,
+          "seconds": 42.0,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": true,
+          "diff": [],
+          "late_orders": [
+            [
+              "t7-o9",
+              8.29
+            ]
+          ],
+          "corrections": [
+            "t7-o11"
+          ]
+        },
+        {
+          "seed": 1008,
+          "seconds": 39.2,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": true,
+          "diff": [],
+          "late_orders": [
+            [
+              "t8-o2",
+              3.01
+            ],
+            [
+              "t8-o3",
+              4.13
+            ],
+            [
+              "t8-o9",
+              1.74
+            ]
+          ],
+          "corrections": [
+            "t8-o6"
+          ]
+        },
+        {
+          "seed": 1009,
+          "seconds": 51.2,
+          "dbt_returncodes": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "property_holds": false,
+          "diff": [
+            [
+              "missing_or_different_in_incremental",
+              "t9-o2"
+            ]
+          ],
+          "late_orders": [
+            [
+              "t9-o1",
+              4.85
+            ],
+            [
+              "t9-o2",
+              11.45
+            ],
+            [
+              "t9-o8",
+              8.59
+            ]
+          ],
+          "corrections": []
+        }
+      ],
+      "failures": 7,
+      "first_counterexample": {
+        "seed": 1000,
+        "orders": [
+          {
+            "id": "t0-o0",
+            "ts": "2017-09-23 13:42:00",
+            "day": 23.543342638316354,
+            "arrival": 23.543342638316354,
+            "late_days": 0.0,
+            "sub": 1600,
+            "tax": 96,
+            "items": [
+              "JAF-001",
+              "BEV-002"
+            ]
+          },
+          {
+            "id": "t0-o1",
+            "ts": "2017-09-16 12:27:00",
+            "day": 16.505828502655447,
+            "arrival": 26.903237057879174,
+            "late_days": 10.4,
+            "sub": 1900,
+            "tax": 114,
+            "items": [
+              "JAF-003",
+              "BEV-004"
+            ]
+          },
+          {
+            "id": "t0-o2",
+            "ts": "2017-09-11 15:51:00",
+            "day": 11.627877493219284,
+            "arrival": 11.627877493219284,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "JAF-003"
+            ]
+          },
+          {
+            "id": "t0-o3",
+            "ts": "2017-09-21 14:44:00",
+            "day": 21.596920520485313,
+            "arrival": 21.596920520485313,
+            "late_days": 0.0,
+            "sub": 1400,
+            "tax": 84,
+            "items": [
+              "JAF-004"
+            ]
+          },
+          {
+            "id": "t0-o4",
+            "ts": "2017-09-24 12:13:00",
+            "day": 24.532914566684106,
+            "arrival": 24.532914566684106,
+            "late_days": 0.0,
+            "sub": 500,
+            "tax": 30,
+            "items": [
+              "BEV-002"
+            ]
+          },
+          {
+            "id": "t0-o5",
+            "ts": "2017-09-09 07:00:00",
+            "day": 9.292616931296495,
+            "arrival": 9.292616931296495,
+            "late_days": 0.0,
+            "sub": 400,
+            "tax": 24,
+            "items": [
+              "BEV-005"
+            ]
+          },
+          {
+            "id": "t0-o6",
+            "ts": "2017-09-23 14:35:00",
+            "day": 23.621380003715952,
+            "arrival": 37.32420289823355,
+            "late_days": 13.7,
+            "sub": 1800,
+            "tax": 108,
+            "items": [
+              "JAF-001",
+              "BEV-004"
+            ]
+          },
+          {
+            "id": "t0-o7",
+            "ts": "2017-09-18 23:57:00",
+            "day": 18.963479772865256,
+            "arrival": 18.963479772865256,
+            "late_days": 0.0,
+            "sub": 400,
+            "tax": 24,
+            "items": [
+              "BEV-005"
+            ]
+          },
+          {
+            "id": "t0-o8",
+            "ts": "2017-09-11 14:38:00",
+            "day": 11.62433145988296,
+            "arrival": 11.62433145988296,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "BEV-001",
+              "BEV-001"
+            ]
+          },
+          {
+            "id": "t0-o9",
+            "ts": "2017-09-03 04:18:00",
+            "day": 3.174802218461041,
+            "arrival": 3.174802218461041,
+            "late_days": 0.0,
+            "sub": 1100,
+            "tax": 66,
+            "items": [
+              "JAF-001"
+            ]
+          },
+          {
+            "id": "t0-o10",
+            "ts": "2017-09-04 22:47:00",
+            "day": 4.951686064484914,
+            "arrival": 4.951686064484914,
+            "late_days": 0.0,
+            "sub": 2200,
+            "tax": 132,
+            "items": [
+              "JAF-001",
+              "JAF-001"
+            ]
+          },
+          {
+            "id": "t0-o11",
+            "ts": "2017-09-23 04:30:00",
+            "day": 23.196525604656625,
+            "arrival": 23.196525604656625,
+            "late_days": 0.0,
+            "sub": 1200,
+            "tax": 72,
+            "items": [
+              "BEV-002",
+              "BEV-004"
+            ]
+          }
+        ],
+        "corrections": [
+          {
+            "id": "t0-o2",
+            "arrival": 31.451334142469044,
+            "sub": 1700,
+            "tax": 102
+          },
+          {
+            "id": "t0-o8",
+            "arrival": 25.011898574231715,
+            "sub": 1700,
+            "tax": 102
+          },
+          {
+            "id": "t0-o9",
+            "arrival": 22.876315387582373,
+            "sub": 1600,
+            "tax": 96
+          }
+        ],
+        "diff": [
+          [
+            "extra_or_different_in_incremental",
+            "t0-o8"
+          ],
+          [
+            "extra_or_different_in_incremental",
+            "t0-o9"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o1"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o8"
+          ],
+          [
+            "missing_or_different_in_incremental",
+            "t0-o9"
+          ]
+        ]
+      },
+      "total_seconds": 470.8
+    }
+  },
+  "empty_start": {
+    "empty_start_original": {
+      "seed": {
+        "returncode": 0,
+        "seconds": 43.04,
+        "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": []
+      },
+      "inlets": {
+        "returncode": 0,
+        "seconds": 34.96,
+        "summary": "Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5",
+        "failed": [],
+        "passed": []
+      },
+      "first_run_empty_source": {
+        "returncode": 0,
+        "seconds": 32.24,
+        "summary": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1",
+        "failed": [],
+        "passed": []
+      },
+      "rows_after_first_run": 0,
+      "source_orders_after_arrival": 59199,
+      "second_run": {
+        "returncode": 1,
+        "seconds": 50.88,
+        "summary": "Done. PASS=5 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": [
+          "not_null_orders_order_id ........................................... [PASS in 1.43s]",
+          "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [PASS in 1.52s]",
+          "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [PASS in 1.69s]",
+          "unique_orders_order_id ............................................. [PASS in 0.32s]"
+        ]
+      },
+      "rows_after_second_run": 0,
+      "watermark_after_second_run": "None"
+    },
+    "empty_start_lookback": {
+      "seed": {
+        "returncode": 0,
+        "seconds": 96.72,
+        "summary": "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": []
+      },
+      "inlets": {
+        "returncode": 0,
+        "seconds": 36.64,
+        "summary": "Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5",
+        "failed": [],
+        "passed": []
+      },
+      "first_run_empty_source": {
+        "returncode": 0,
+        "seconds": 43.2,
+        "summary": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1",
+        "failed": [],
+        "passed": []
+      },
+      "rows_after_first_run": 0,
+      "source_orders_after_arrival": 59199,
+      "second_run": {
+        "returncode": 1,
+        "seconds": 55.03,
+        "summary": "Done. PASS=5 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6",
+        "failed": [],
+        "passed": [
+          "dbt_utils_expression_is_true_orders_subtotal_food_items_subtotal_drink_items_subtotal  [PASS in 1.53s]",
+          "not_null_orders_order_id ........................................... [PASS in 1.53s]",
+          "dbt_utils_expression_is_true_orders_count_food_items_count_drink_items_count_items  [PASS in 1.54s]",
+          "unique_orders_order_id ............................................. [PASS in 0.40s]"
+        ]
+      },
+      "rows_after_second_run": 0,
+      "watermark_after_second_run": "None"
+    }
+  }
+}

@@ -1,0 +1,269 @@
+name: Research CI
+
+# Runs on main and on pull requests into it.
+# Each check also runs once on a deliberately broken copy, which must fail, to
+# show the check can catch a regression.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LEAN_VERSION: "4.15.0"
+
+jobs:
+  proofs:
+    name: Lean proofs (${{ matrix.case }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: real
+            mutate: ""
+          - case: "broken: a proof replaced by sorry, must be rejected"
+            mutate: sorry
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean from GitHub releases
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" \
+            "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$HOME"
+          echo "$HOME/lean-${LEAN_VERSION}-linux/bin" >> "$GITHUB_PATH"
+      - name: Check proofs
+        working-directory: research/lean
+        env:
+          MUTATE: ${{ matrix.mutate }}
+        run: |
+          if [ -z "$MUTATE" ]; then
+            ../ci/check_proofs.sh
+          elif ../ci/check_proofs.sh; then
+            echo "FAIL: the broken proof was accepted"; exit 1
+          else
+            echo "PASS: the broken proof was rejected"
+          fi
+
+  conformance:
+    name: dbt vs Lean model
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      DBT_PROFILES_DIR: .
+      DBT_SCHEMA: main
+      GB_DB: /tmp/gb.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Install Lean from GitHub releases
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" \
+            "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$HOME"
+          echo "$HOME/lean-${LEAN_VERSION}-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the Lean reference
+        working-directory: research/lean
+        run: lake build conform
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Conformance, real model (10 random histories and the edge cases per filter)
+        working-directory: transform
+        env:
+          EXP05_TRIALS: "10"
+          EXP05_EVIDENCE: /tmp/conformance_real
+        run: |
+          python ../research/experiments/05_conformance/run.py
+          python ../research/ci/check_conformance.py /tmp/conformance_real/results.json
+      - name: "Conformance, broken copy (>= changed to >), must be caught"
+        working-directory: transform
+        env:
+          EXP05_TRIALS: "0"
+          EXP05_SCENARIOS: lookback
+          EXP05_MUTATE: gt
+          EXP05_EVIDENCE: /tmp/conformance_broken
+        run: |
+          python ../research/experiments/05_conformance/run.py
+          python ../research/ci/check_conformance.py /tmp/conformance_broken/results.json --expect-disagreement
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-results
+          path: /tmp/conformance_*/results.json
+          if-no-files-found: ignore
+
+  dedup:
+    name: Duplicates and load stamps (Experiment 13)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    env:
+      DBT_PROFILES_DIR: .
+      DBT_SCHEMA: main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Real model (L1 dedup, conflicting-versions and load-stamp checks), all five scenarios
+        working-directory: transform
+        env:
+          EXP13_MODELS: dedup
+          EXP13_EVIDENCE: /tmp/dedup_real
+        run: |
+          python ../research/experiments/13_dedup/run.py
+          python ../research/ci/check_dedup.py /tmp/dedup_real/results.json
+      - name: "Broken copy (dedup line removed), must be caught"
+        working-directory: transform
+        env:
+          EXP13_MODELS: dedup
+          EXP13_MUTATE: noqualify
+          EXP13_EVIDENCE: /tmp/dedup_broken
+        run: |
+          python ../research/experiments/13_dedup/run.py dup_same_load
+          python ../research/ci/check_dedup.py /tmp/dedup_broken/results.json --expect-failure
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dedup-results
+          path: /tmp/dedup_*/results.json
+          if-no-files-found: ignore
+
+  first_seen:
+    name: Backdated changes, first-seen snapshots (Experiment 14)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    env:
+      DBT_PROFILES_DIR: .
+      DBT_SCHEMA: main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Real model (snapshots dated by loaded_at, dimension load-stamp check), all five scenarios
+        working-directory: transform
+        env:
+          EXP14_MODELS: first_seen
+          EXP14_EVIDENCE: /tmp/first_seen_real
+        run: |
+          python ../research/experiments/14_first_seen/run.py
+          python ../research/ci/check_first_seen.py /tmp/first_seen_real/results.json
+      - name: "Broken copy (snapshots back on updated_at), must be caught"
+        working-directory: transform
+        env:
+          EXP14_MODELS: first_seen
+          EXP14_MUTATE: updated_at
+          EXP14_EVIDENCE: /tmp/first_seen_broken
+        run: |
+          python ../research/experiments/14_first_seen/run.py backdated_change
+          python ../research/ci/check_first_seen.py /tmp/first_seen_broken/results.json --expect-failure
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-seen-results
+          path: /tmp/first_seen_*/results.json
+          if-no-files-found: ignore
+
+  settle:
+    name: Adjustments and closed periods (Experiment 15)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      DBT_PROFILES_DIR: .
+      DBT_SCHEMA: main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Real model (adjustments, closed-period and settle checks), all three scenarios
+        working-directory: transform
+        env:
+          EXP15_EVIDENCE: /tmp/settle_real
+        run: |
+          python ../research/experiments/15_settle/run.py
+          python ../research/ci/check_settle.py /tmp/settle_real/results.json
+      - name: "Broken copy (closed-period check removed), must miss the late change"
+        working-directory: transform
+        env:
+          EXP15_MUTATE: nocheck
+          EXP15_EVIDENCE: /tmp/settle_broken
+        run: |
+          python ../research/experiments/15_settle/run.py late_change_after_close
+          python ../research/ci/check_settle.py /tmp/settle_broken/results.json --expect-failure
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: settle-results
+          path: /tmp/settle_*/results.json
+          if-no-files-found: ignore
+
+  items:
+    name: Item refunds and edits (Experiment 16)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      DBT_PROFILES_DIR: .
+      DBT_SCHEMA: main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: dbt deps
+        working-directory: transform
+        run: dbt deps
+      - name: Real model (item status, stamp over all items), all four scenarios
+        working-directory: transform
+        env:
+          EXP16_MODELS: items
+          EXP16_EVIDENCE: /tmp/items_real
+        run: |
+          python ../research/experiments/16_items/run.py
+          python ../research/ci/check_items.py /tmp/items_real/results.json
+      - name: "Broken copy (status filter removed), must still count the refunded item"
+        working-directory: transform
+        env:
+          EXP16_MODELS: items
+          EXP16_MUTATE: nostatus
+          EXP16_EVIDENCE: /tmp/items_broken
+        run: |
+          python ../research/experiments/16_items/run.py item_refunded
+          python ../research/ci/check_items.py /tmp/items_broken/results.json --expect-failure
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: items-results
+          path: /tmp/items_*/results.json
+          if-no-files-found: ignore

@@ -1,0 +1,4346 @@
+{
+ "trials": 20,
+ "seeds": [
+  2000,
+  2019
+ ],
+ "straggler_rate": 0.15,
+ "delete_rate": 0.2,
+ "histories": {
+  "late_corrections": {
+   "edge_empty_first_batch": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "edge_late_order": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "edge_corrections": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2000": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2001": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2002": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2003": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2004": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2005": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2006": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2007": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2008": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2009": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 6,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 9,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 10,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2010": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2011": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 8,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 12,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2012": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2013": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2014": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 6,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 11,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 12,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2015": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2016": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2017": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2018": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2019": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   }
+  },
+  "deletes": {
+   "edge_delete_old": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": true,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "edge_delete_with_new_order": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "edge_delete_newest": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2000": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2001": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2002": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2003": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2004": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 7,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2005": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2006": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2007": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2008": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2009": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 6,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 7,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 8,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2010": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2011": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 7,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 11,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2012": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2013": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2014": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 8,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 8,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2015": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2016": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": true,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2017": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2018": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2019": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 4,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 6,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   }
+  },
+  "straggler": {
+   "edge_straggler": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2000": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2001": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2002": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2003": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2004": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2005": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2006": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 2,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2007": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2008": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 1,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2009": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": true,
+      "wrong_rows": 8,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 10,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2010": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2011": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": true,
+      "wrong_rows": 3,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": true,
+      "wrong_rows": 7,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 11,
+      "wrong": true,
+      "wrong_rows": 11,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2012": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 1,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": false
+   },
+   "random_seed2013": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2014": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 0,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": true,
+      "wrong_rows": 5,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": true,
+      "wrong_rows": 10,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 12,
+      "wrong": true,
+      "wrong_rows": 12,
+      "fails": {
+       "monthly_totals": true,
+       "not_empty": true,
+       "newest_matches": true,
+       "source_shrinks": false,
+       "stamps_forward": true
+      }
+     }
+    ],
+    "wrong_at_end": true,
+    "first_run_empty": true
+   },
+   "random_seed2015": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 3,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2016": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 8,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2017": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 4,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2018": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 6,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 9,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   },
+   "random_seed2019": {
+    "runs": [
+     {
+      "run": 0,
+      "dbt_ok": true,
+      "source_rows": 2,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 1,
+      "dbt_ok": true,
+      "source_rows": 5,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 2,
+      "dbt_ok": true,
+      "source_rows": 7,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     },
+     {
+      "run": 3,
+      "dbt_ok": true,
+      "source_rows": 10,
+      "wrong": false,
+      "wrong_rows": 0,
+      "fails": {
+       "monthly_totals": false,
+       "not_empty": false,
+       "newest_matches": false,
+       "source_shrinks": false,
+       "stamps_forward": false
+      }
+     }
+    ],
+    "wrong_at_end": false,
+    "first_run_empty": false
+   }
+  }
+ },
+ "summary": {
+  "late_corrections": {
+   "per_run": {
+    "monthly_totals": {
+     "right_quiet": 48,
+     "wrong_caught": 44
+    },
+    "not_empty": {
+     "right_quiet": 48,
+     "wrong_caught": 12,
+     "wrong_missed": 32
+    },
+    "newest_matches": {
+     "right_quiet": 48,
+     "wrong_caught": 12,
+     "wrong_missed": 32
+    },
+    "source_shrinks": {
+     "right_quiet": 48,
+     "wrong_missed": 44
+    },
+    "stamps_forward": {
+     "right_quiet": 48,
+     "wrong_missed": 44
+    }
+   },
+   "per_history": {
+    "monthly_totals": {
+     "histories_wrong": 19,
+     "histories_caught": 19
+    },
+    "not_empty": {
+     "histories_wrong": 19,
+     "histories_caught": 4
+    },
+    "newest_matches": {
+     "histories_wrong": 19,
+     "histories_caught": 4
+    },
+    "source_shrinks": {
+     "histories_wrong": 19
+    },
+    "stamps_forward": {
+     "histories_wrong": 19
+    }
+   },
+   "all_cheap_checks_together": {
+    "wrong_runs": 44,
+    "caught_by_some_cheap_check": 44
+   }
+  },
+  "deletes": {
+   "per_run": {
+    "monthly_totals": {
+     "right_quiet": 36,
+     "wrong_caught": 54,
+     "wrong_missed": 2
+    },
+    "not_empty": {
+     "right_quiet": 36,
+     "wrong_missed": 47,
+     "wrong_caught": 9
+    },
+    "newest_matches": {
+     "right_quiet": 36,
+     "wrong_missed": 45,
+     "wrong_caught": 11
+    },
+    "source_shrinks": {
+     "right_quiet": 36,
+     "wrong_caught": 2,
+     "wrong_missed": 54
+    },
+    "stamps_forward": {
+     "right_quiet": 36,
+     "wrong_missed": 56
+    }
+   },
+   "per_history": {
+    "monthly_totals": {
+     "histories_wrong": 22,
+     "histories_caught": 21
+    },
+    "not_empty": {
+     "histories_wrong": 22,
+     "histories_caught": 3
+    },
+    "newest_matches": {
+     "histories_wrong": 22,
+     "histories_caught": 4
+    },
+    "source_shrinks": {
+     "histories_wrong": 22,
+     "histories_caught": 2
+    },
+    "stamps_forward": {
+     "histories_wrong": 22
+    }
+   },
+   "all_cheap_checks_together": {
+    "wrong_runs": 56,
+    "caught_by_some_cheap_check": 56
+   }
+  },
+  "straggler": {
+   "per_run": {
+    "monthly_totals": {
+     "right_quiet": 55,
+     "wrong_caught": 29
+    },
+    "not_empty": {
+     "right_quiet": 55,
+     "wrong_missed": 20,
+     "wrong_caught": 9
+    },
+    "newest_matches": {
+     "right_quiet": 55,
+     "wrong_missed": 20,
+     "wrong_caught": 9
+    },
+    "source_shrinks": {
+     "right_quiet": 55,
+     "wrong_missed": 29
+    },
+    "stamps_forward": {
+     "right_quiet": 55,
+     "wrong_caught": 15,
+     "wrong_missed": 14
+    }
+   },
+   "per_history": {
+    "monthly_totals": {
+     "histories_wrong": 13,
+     "histories_caught": 13
+    },
+    "not_empty": {
+     "histories_wrong": 13,
+     "histories_caught": 3
+    },
+    "newest_matches": {
+     "histories_wrong": 13,
+     "histories_caught": 3
+    },
+    "source_shrinks": {
+     "histories_wrong": 13
+    },
+    "stamps_forward": {
+     "histories_wrong": 13,
+     "histories_caught": 13
+    }
+   },
+   "all_cheap_checks_together": {
+    "wrong_runs": 29,
+    "caught_by_some_cheap_check": 29
+   }
+  }
+ },
+ "cost": {
+  "orders": 59199,
+  "check_median_ms": {
+   "monthly_totals": 79.83,
+   "not_empty": 80.96,
+   "newest_matches": 82.79,
+   "row_level": 1197.0
+  },
+  "dbt_full_refresh_s": [
+   4.32,
+   4.24
+  ],
+  "dbt_incremental_run_s": [
+   3.03,
+   2.32
+  ],
+  "note": "DuckDB on one throttled sandbox CPU; dbt timings include dbt's own start-up. Compare checks with each other, not with a production warehouse."
+ }
+}

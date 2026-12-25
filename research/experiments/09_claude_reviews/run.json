@@ -1,0 +1,15 @@
+{
+  "runs_per_setup": 5,
+  "variants": [
+    "v1_watermark",
+    "v2_lookback",
+    "v3_ingestion",
+    "v4_change_detection",
+    "v5_out_of_scope"
+  ],
+  "setups": [
+    "with_proofs",
+    "without_proofs"
+  ],
+  "model": "claude-opus-5-5"
+}

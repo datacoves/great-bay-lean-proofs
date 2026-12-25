@@ -1,0 +1,67 @@
+{
+  "1_seed": [
+    0,
+    "Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6"
+  ],
+  "1_build_baseline": [
+    0,
+    "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29"
+  ],
+  "baseline_metrics": {
+    "orders_rows": 59199,
+    "source_orders": 59199,
+    "revenue_order_total": 756341.4,
+    "revenue_subtotal": 718174.0,
+    "aug_2017_orders": 8776,
+    "aug_2017_revenue": 108687.94,
+    "late_order_present": 0,
+    "ontime_order_present": 0,
+    "customer_lifetime_spend": 2445.34,
+    "customer_lifetime_orders": 107
+  },
+  "watermark_before_batch2": "2017-08-31 19:32:00",
+  "3_incremental_build": [
+    0,
+    "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29"
+  ],
+  "4_full_refresh_build": [
+    0,
+    "Done. PASS=29 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=29"
+  ],
+  "incremental_metrics": {
+    "orders_rows": 59200,
+    "source_orders": 59201,
+    "revenue_order_total": 756359.42,
+    "revenue_subtotal": 718190.0,
+    "aug_2017_orders": 8776,
+    "aug_2017_revenue": 108687.94,
+    "late_order_present": 0,
+    "ontime_order_present": 1,
+    "customer_lifetime_spend": 2463.36,
+    "customer_lifetime_orders": 108
+  },
+  "full_refresh_metrics": {
+    "orders_rows": 59201,
+    "source_orders": 59201,
+    "revenue_order_total": 756381.68,
+    "revenue_subtotal": 718211.0,
+    "aug_2017_orders": 8777,
+    "aug_2017_revenue": 108710.2,
+    "late_order_present": 1,
+    "ontime_order_present": 1,
+    "customer_lifetime_spend": 2485.62,
+    "customer_lifetime_orders": 109
+  },
+  "difference_full_minus_incremental": {
+    "orders_rows": 1,
+    "source_orders": 0,
+    "revenue_order_total": 22.26,
+    "revenue_subtotal": 21.0,
+    "aug_2017_orders": 1,
+    "aug_2017_revenue": 22.26,
+    "late_order_present": 1,
+    "ontime_order_present": 0,
+    "customer_lifetime_spend": 22.26,
+    "customer_lifetime_orders": 1
+  }
+}
