@@ -1,0 +1,160 @@
+{
+  "reload": {
+    "today_price": {
+      "late_order_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": []
+      },
+      "correction_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": []
+      },
+      "delete_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": []
+      },
+      "price_change": {
+        "rows_differing_from_full_refresh": 3693,
+        "subtotals_changed_by_reload": {
+          "orders": 1287,
+          "subtotal": 1425.0
+        },
+        "build": "Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": []
+      },
+      "late_order_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=25 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.11s]"
+        ]
+      },
+      "correction_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=25 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.09s]"
+        ]
+      },
+      "delete_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=25 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=30",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.10s]"
+        ]
+      }
+    },
+    "snapshots": {
+      "late_order_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=36 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": []
+      },
+      "correction_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=36 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": []
+      },
+      "delete_inside": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=36 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": []
+      },
+      "price_change": {
+        "rows_differing_from_full_refresh": 0,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=36 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": []
+      },
+      "late_order_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=31 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.11s]"
+        ]
+      },
+      "correction_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=31 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.07s]"
+        ]
+      },
+      "delete_older": {
+        "rows_differing_from_full_refresh": 1,
+        "subtotals_changed_by_reload": {
+          "orders": 0,
+          "subtotal": 0.0
+        },
+        "build": "Done. PASS=31 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=36",
+        "failed": [
+          "1 assert_orders_monthly_totals_match ............................. [FAIL 1 in 0.09s]"
+        ]
+      }
+    }
+  },
+  "load_stamps": {
+    "late_order_good_stamp": {
+      "order_in_table": true,
+      "build": "Done. PASS=34 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34",
+      "failed": []
+    },
+    "late_order_old_stamp": {
+      "order_in_table": false,
+      "build": "Done. PASS=29 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=34",
+      "failed": [
+        "1 assert_load_stamps_move_forward ................................ [FAIL 1 in 0.10s]"
+      ]
+    }
+  }
+}
