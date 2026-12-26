@@ -14,6 +14,7 @@ You don't need to know Lean to use the results. The checks are ordinary SQL and 
 | Two cheap checks caught all 129 wrong runs in one experiment. A row hash caught 97 of 97 in another, including two cases the cheap checks miss. | [Experiment 08](research/experiments/08_cheap_checks/README.md), [Experiment 12](research/experiments/12_row_hash/README.md) |
 | Backdated changes, late corrections, refunds and duplicates, each handled and tested. | Experiments [13](research/experiments/13_dedup/README.md), [14](research/experiments/14_first_seen/README.md), [15](research/experiments/15_settle/README.md), [16](research/experiments/16_items/README.md) |
 | AI writing the proofs with nobody steering: 30 of 30 attempts ended in a checked result, and a person still rejected 2 of the 18 claims it wrote. | [Experiment 17](research/experiments/17_ai_proofs/README.md) |
+| Freezing old orders and reloading the last 60 days matches a full rebuild inside the window. Without price history, it reprices past orders. | [Experiment 18](research/experiments/18_freeze_and_reload/README.md) |
 
 Start with [the findings](research/FINDINGS.md), [the recommendations](research/RECOMMENDATIONS.md) or [the decisions](research/DECISIONS.md).
 
